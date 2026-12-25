@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuizArena | AL-HUDA Quiz Platform</title>
+<meta name="description" content="QuizArena by AL-HUDA: take part in exciting online quizzes, challenge your knowledge and view the committee.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2257%22%20fill%3D%22%230b2058%22%20stroke%3D%22%237fb0ff%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M58%2052%20C42%2040%2024%2044%209%2062%20L23%2060%20L17%2074%20L31%2068%20L27%2082%20L43%2072%20L45%2086%20L57%2070%20Z%22%20fill%3D%22%237fb0ff%22/%3E%3Cpath%20d%3D%22M58%2052%20C42%2040%2024%2044%209%2062%20L23%2060%20L17%2074%20L31%2068%20L27%2082%20L43%2072%20L45%2086%20L57%2070%20Z%22%20fill%3D%22%237fb0ff%22%20transform%3D%22translate%28120%200%29%20scale%28-1%201%29%22/%3E%3Cpath%20d%3D%22M60%2044%20C51%2052%2050%2072%2060%2092%20C70%2072%2069%2052%2060%2044%20Z%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M54%2090%20L60%20108%20L66%2090%20Z%22%20fill%3D%22%234c8dff%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2237%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M67%2036%20L80%2041%20L67%2045%20Z%22%20fill%3D%22%23ffd166%22/%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2235%22%20r%3D%222%22%20fill%3D%22%23040d26%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#040d26">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QuizArena | AL-HUDA Quiz Platform">
+<meta property="og:description" content="QuizArena by AL-HUDA: online quizzes and knowledge challenges.">
+<!-- After you publish the site, Google Search Console gives you a tag to paste here, like:
+<meta name="google-site-verification" content="YOUR-CODE"> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #040d26; --bg2: #081a45; --card: #0b2058;
+    --blue: #2f74f5; --sky: #7fb0ff; --text: #eaf1ff; --muted: #9db4e6;
+    --line: rgba(127, 176, 255, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: "Outfit", "Noto Sans Malayalam", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ----- Nav (Email button stays at the very top) ----- */
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(4, 13, 38, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-in { display: flex; align-items: center; gap: 1rem; height: 64px; }
+  .logo { font-size: 1.55rem; letter-spacing: -.04em; }
+  .logo { color: var(--text); font-weight: 800; font-size: 1.4rem; text-decoration: none; margin-right: auto; }
+  .links { display: flex; gap: 1.6rem; list-style: none; }
+  .links a { text-decoration: none; color: var(--muted); font-weight: 600; }
+  .links a:hover { color: var(--text); }
+  .btn { display: inline-block; background: var(--blue); color: #fff; font: inherit; font-weight: 700; text-decoration: none; border: 2px solid var(--blue); border-radius: 999px; padding: 0.55rem 1.3rem; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(47, 116, 245, 0.45); }
+  .btn.ghost { background: transparent; border-color: var(--sky); color: var(--sky); }
+  .btn.ghost:hover { background: rgba(127, 176, 255, 0.12); box-shadow: none; }
+  .menu { display: none; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 0.4rem 0.7rem; font: inherit; cursor: pointer; }
+
+  /* ----- Hero ----- */
+  .hero { position: relative; overflow: hidden; padding: 5rem 0 6rem; background: radial-gradient(rgba(127, 176, 255, 0.16) 1px, transparent 1px) 0 0 / 28px 28px, radial-gradient(ellipse at 80% 20%, #1646b8 0%, transparent 60%), var(--bg); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .season { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 1rem; color: var(--sky); font-weight: 600; font-size: 0.95rem; }
+  .hero h1 { font-size: clamp(6rem, 28vw, 15rem); line-height: 1; letter-spacing: -0.05em; font-weight: 800; margin-top: 1rem; }
+  .char { display: inline-block; overflow: hidden; padding-bottom: 0.14em; }
+  .char span { display: inline-block; transform: translateY(110%); animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+  .char:nth-child(2) span { animation-delay: 0.15s; }
+  .hero .tag { font-size: 1.35rem; color: var(--muted); max-width: 34rem; opacity: 0; transform: translateY(12px); animation: fade-up 0.8s ease-out 0.7s forwards; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; opacity: 0; animation: fade-up 0.8s ease-out 0.9s forwards; }
+  .rings { position: absolute; right: 12%; top: 45%; width: 0; height: 0; }
+  .rings i { position: absolute; width: 560px; height: 560px; left: -280px; top: -280px; border: 2px solid rgba(127, 176, 255, 0.45); border-radius: 50%; opacity: 0; transform: scale(0.1); animation: ping 2.6s ease-out forwards; }
+  .rings i:nth-child(1) { animation-delay: 0.5s; } .rings i:nth-child(2) { animation-delay: 0.9s; } .rings i:nth-child(3) { animation-delay: 1.3s; }
+  @keyframes rise { to { transform: translateY(0); } }
+  @keyframes fade-up { to { opacity: 1; transform: translateY(0); } }
+  @keyframes ping { 0% { opacity: 0; transform: scale(0.1); } 20% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1); } }
+
+  /* ----- Ticker ----- */
+  .ticker { overflow: hidden; border-block: 1px solid var(--line); background: var(--bg2); padding: 0.8rem 0; }
+  .ticker-track { display: flex; width: max-content; gap: 2.5rem; white-space: nowrap; font-weight: 700; color: var(--sky); animation: scroll 28s linear infinite; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ----- Sections ----- */
+  section { padding: 5rem 0; }
+  .kicker { color: var(--sky); font-weight: 600; margin-bottom: 0.4rem; }
+  h2 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .lead { color: var(--muted); font-size: 1.15rem; max-width: 40rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  .stat { border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem 1.4rem; background: var(--bg2); }
+  .stat b { display: block; font-size: 2.8rem; line-height: 1.1; color: var(--sky); }
+  .stat span { color: var(--muted); }
+
+  /* ----- Events ----- */
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 2rem; }
+  .chip { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; transition: transform .2s, border-color .2s; }
+  .card:hover { transform: translateY(-3px); border-color: var(--sky); }
+  .badge { align-self: flex-start; background: rgba(127, 176, 255, 0.16); color: var(--sky); font-size: 0.85rem; font-weight: 600; padding: 0.1rem 0.7rem; border-radius: 999px; }
+  .card h3 { font-size: 1.4rem; line-height: 1.2; }
+  .card p { color: var(--muted); }
+  .meta { list-style: none; margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  .meta b { color: var(--text); font-weight: 600; }
+  .card .btn { align-self: flex-start; margin-top: 0.6rem; }
+
+  /* ----- Team ----- */
+  .person { flex-direction: row; align-items: flex-start; gap: 1rem; }
+  .avatar { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); font-weight: 800; font-size: 1.3rem; }
+  .person:nth-child(3n+2) .avatar { background: #1646b8; }
+  .person:nth-child(3n) .avatar { background: #4c8dff; }
+  .role { color: var(--sky); font-weight: 600; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .tags li { background: rgba(127, 176, 255, 0.14); color: var(--text); font-size: 0.8rem; font-weight: 600; padding: 0.1rem 0.65rem; border-radius: 999px; }
+  .person.leader { grid-column: 1 / -1; align-items: center; background: linear-gradient(120deg, #123a9c, var(--blue)); border-color: transparent; }
+  .person.leader .avatar { width: 72px; height: 72px; font-size: 1.9rem; background: #fff; color: #123a9c; }
+  .person.leader .role, .person.leader p { color: #e3edff; }
+
+  /* ----- Call to action + footer ----- */
+  .band { text-align: center; background: linear-gradient(135deg, #123a9c, #061a45); border-block: 1px solid var(--line); }
+  .band .lead { margin: 0 auto 1.8rem; }
+  footer { padding: 3rem 0 2rem; background: var(--bg); }
+  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+  footer h4 { margin-bottom: 0.6rem; }
+  footer ul { list-style: none; } footer li { margin-bottom: 0.3rem; }
+  footer a { color: var(--muted); text-decoration: none; } footer a:hover { color: var(--text); }
+  .copy { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+  .person .badge { display: inline-block; margin-top: 0.5rem; }
+  .person.leader .badge { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+  /* ----- Quiz ----- */
+  .live { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; margin-top: 2rem; padding: 1.6rem 1.8rem; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(120deg, #0b2058, #123a9c); }
+  .live-main { display: flex; align-items: center; gap: 1.2rem; flex: 1 1 320px; }
+  .qicon { flex: none; width: 60px; height: 60px; border-radius: 16px; border: 2px solid var(--sky); display: grid; place-items: center; font-size: 1.8rem; font-weight: 800; color: var(--sky); }
+  .qimg { flex: none; width: 96px; height: 96px; }
+  .qimg.sm { width: 64px; height: 64px; display: block; margin: 0 auto 0.5rem; }
+  .live + .live { margin-top: 1rem; }
+  .live-badge { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 600; color: #7ff0bd; background: rgba(61, 220, 151, 0.12); padding: 0.1rem 0.8rem; border-radius: 999px; }
+  .live-badge i { width: 8px; height: 8px; border-radius: 50%; background: #3ddc97; }
+  .live h3 { font-size: 1.7rem; line-height: 1.2; }
+  .live p { color: var(--muted); }
+  .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; background: rgba(2, 8, 24, 0.84); }
+  .modal[hidden], .panel[hidden] { display: none; }
+  .mbox { width: 100%; max-width: 560px; max-height: 92vh; display: flex; flex-direction: column; background: var(--bg2); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .panel { display: flex; flex-direction: column; min-height: 0; }
+  .mhead { padding: 1.3rem 1.5rem 1rem; text-align: center; border-bottom: 1px solid var(--line); }
+  .result-panel { min-height: 260px; justify-content: center; }
+  .result-head { border-bottom: 0; padding-top: 2.2rem; }
+  .result-head h3 { font-size: clamp(1.45rem, 5vw, 2rem); }
+  .result-check { width: 64px; height: 64px; margin: 0 auto 1rem; display: grid; place-items: center; border-radius: 50%; background: rgba(61,220,151,.14); border: 2px solid #3ddc97; color: #3ddc97; font-size: 2.2rem; font-weight: 800; }
+  .result-note { color: var(--muted); font-size: .92rem; }
+  .mhead h3 { font-size: 1.5rem; }
+  .mhead p { color: var(--muted); font-size: 0.95rem; }
+  .mbody { padding: 1.2rem 1.5rem; overflow-y: auto; }
+  .mfoot { padding: 1rem 1.5rem 1.3rem; border-top: 1px solid var(--line); display: grid; gap: 0.6rem; text-align: center; }
+  .mfoot .btn { width: 100%; border-radius: 14px; padding: 0.85rem; }
+  .link { background: none; border: none; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline; }
+  .rules, .review { list-style: none; counter-reset: n; }
+  .rules li { display: flex; gap: 0.8rem; margin-bottom: 0.9rem; counter-increment: n; }
+  .rules li::before { content: counter(n); flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: rgba(127, 176, 255, 0.2); color: var(--sky); font-weight: 700; font-size: 0.9rem; }
+  .mbody label { display: block; margin-top: 1rem; font-weight: 600; }
+  .mbody input, .mbody select { width: 100%; margin-top: 0.3rem; padding: 0.7rem 0.9rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+  .note { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
+  .err { color: #ffb347; min-height: 1.4rem; margin-top: 0.5rem; font-weight: 600; }
+  .gate-card .err { background: rgba(255, 179, 71, 0.12); border-radius: 10px; padding: 0.4rem 0.7rem; margin: 0; text-align: left; }
+  .gate-card .err:empty { display: none; }
+  .qhead { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  .timer { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--sky); }
+  .timer.low { color: #ffb347; }
+  .qbar { height: 5px; background: var(--bg); }
+  .qbar i { display: block; height: 100%; width: 0; background: var(--blue); transition: width 0.3s; }
+  #q-text { font-size: 1.35rem; line-height: 1.3; margin-bottom: 1rem; }
+  .opts { display: grid; gap: 0.6rem; }
+  .opt { text-align: left; font: inherit; color: var(--text); background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; cursor: pointer; }
+  .opt:hover:not(:disabled) { border-color: var(--sky); }
+  .opt:disabled { cursor: default; }
+  .opt.chosen { border-color: var(--blue); background: #123a9c; }
+  .score { font-size: 2.6rem; font-weight: 800; color: var(--sky); text-align: center; margin-bottom: 1rem; }
+  .review li { counter-increment: n; padding: 0.7rem 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .review b { display: block; }
+  .review span { color: var(--muted); }
+
+  /* ----- Chat bubble ----- */
+  .chat-fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; width: 58px; height: 58px; border-radius: 50%; border: none; background: var(--blue); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+  .chat-fab:hover { background: #4c8dff; }
+  .chat-panel { position: fixed; right: 1rem; bottom: 5.4rem; z-index: 30; width: min(560px, calc(100vw - 2rem)); height: min(660px, 82vh); display: flex; flex-direction: column; background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); overflow: hidden; }
+  .chat-panel[hidden] { display: none; }
+  .chat-panel header { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1rem; background: linear-gradient(120deg, #123a9c, var(--blue)); }
+  .chat-panel header button { background: none; border: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+  .chat-log { flex: 1; overflow-y: auto; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .msg { max-width: 86%; padding: 0.55rem 0.85rem; border-radius: 14px; font-size: 0.95rem; line-height: 1.45; }
+  .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--line); }
+  .msg.me { align-self: flex-end; background: var(--blue); }
+  .msg a { color: var(--sky); }
+  .chat-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0.9rem 0.6rem; }
+  .chat-chips button { font: inherit; font-size: 0.85rem; background: transparent; color: var(--sky); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.8rem; cursor: pointer; }
+  .chat-chips button:hover { background: rgba(127, 176, 255, 0.12); }
+  .chat-form { display: flex; gap: 0.5rem; padding: 0.7rem; border-top: 1px solid var(--line); }
+  .chat-form input { flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 1rem; }
+  .chat-form .btn { padding: 0.4rem 1rem; }
+
+  .chat-panel header div { display: flex; gap: 0.8rem; }
+  .chat-panel.big { top: 1rem; right: 1rem; bottom: 1rem; left: 1rem; width: auto; height: auto; max-width: 1100px; margin-inline: auto; }
+  .chat-panel.big .msg { font-size: 1.1rem; }
+  .chat-panel.big .chat-form input { font-size: 1.05rem; padding: 0.7rem 1.1rem; }
+  .chat-panel.big .chat-log { padding: 1.3rem; }
+
+  /* Quiz signal circle: rings pulse outward */
+  .sig { overflow: visible; }
+  .sig .rip { fill: none; stroke: #7fb0ff; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; animation: sig-pulse 2.4s ease-out infinite; }
+  .sig .rip.r2 { animation-delay: 1.2s; }
+  @keyframes sig-pulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .sig .rip { animation: none; } }
+
+  /* Website logo: the eagle's wings flap gently */
+  .logo .wing { transform-box: fill-box; transform-origin: 100% 16%; animation: wing-flap 3s ease-in-out infinite; }
+  @keyframes wing-flap { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(9deg); } 70% { transform: rotate(-3deg); } }
+  @media (prefers-reduced-motion: reduce) { .logo .wing { animation: none; } }
+
+  /* Hero: the animated eagle logo sits on the left of the big 5g */
+  .hero-brand { display: flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 1rem; }
+  .hero-brand h1 { margin-top: 0; }
+  .hero-emblem { flex: none; width: clamp(96px, 19vw, 180px); height: clamp(96px, 19vw, 180px); opacity: 0; transform: scale(0.8); animation: emblem-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards; }
+  .hero-emblem .wing { transform-box: fill-box; transform-origin: 100% 16%; animation: wing-flap 3s ease-in-out 1s infinite; }
+  @keyframes emblem-in { to { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .hero-emblem { animation: none; opacity: 1; transform: none; } .hero-emblem .wing { animation: none; } }
+
+  /* Owner-only entries page (opens only at the address ending in #owner) */
+  .owner-form { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  .owner-form input { flex: 1; min-width: 200px; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0.6rem 1.1rem; }
+  .table-wrap { overflow-x: auto; margin-top: 1rem; }
+  #owner-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  #owner-table th, #owner-table td { text-align: left; padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  #owner-table th { color: var(--sky); }
+  #owner-panel { padding: 4rem 0; background: var(--bg2); }
+
+  /* Chat lock */
+  .chat-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; padding: 1.5rem; color: var(--sky); }
+  .chat-lock[hidden] { display: none; }
+  .chat-lock h3 { color: var(--text); font-size: 1.3rem; }
+  .chat-lock p { color: var(--muted); }
+  .chat-lock form { display: flex; gap: 0.5rem; width: 100%; max-width: 320px; margin-top: 0.6rem; }
+  .chat-lock input { flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 1rem; }
+  .chat-lock .btn { padding: 0.4rem 1rem; }
+  .chat-panel.locked .chat-log, .chat-panel.locked .chat-chips, .chat-panel.locked .chat-form { display: none; }
+  .chat-panel header button { display: grid; place-items: center; }
+  .chat-panel header button[hidden] { display: none; }
+
+  /* Visitor login screen: the site stays hidden until the visitor logs in */
+  html.gated body > *:not(#gate) { display: none !important; }
+  .gate { display: none; position: fixed; inset: 0; z-index: 100; overflow-y: auto; padding: 1.5rem; place-items: center;
+    background: radial-gradient(rgba(127, 176, 255, 0.14) 1px, transparent 1px) 0 0 / 28px 28px, radial-gradient(ellipse at 80% 10%, #1646b8 0%, transparent 60%), var(--bg); }
+  html.gated .gate { display: grid; }
+  .gate-card { width: min(420px, 100%); display: flex; flex-direction: column; gap: 0.7rem; text-align: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 1.8rem 1.6rem; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+  .gate-card svg { align-self: center; }
+  .gate-card h1 { font-size: 1.9rem; }
+  .gate-card > p { color: var(--muted); }
+  .gate-card label { display: flex; flex-direction: column; gap: 0.3rem; text-align: left; font-weight: 600; color: var(--sky); font-size: 0.95rem; }
+  .gate-card input { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.65rem 0.9rem; }
+  .gate-card .btn { width: 100%; padding: 0.7rem; }
+  .gate-card .note { margin-top: 0; }
+  .owner-t { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  .owner-t th, .owner-t td { text-align: left; padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .owner-t th { color: var(--sky); }
+  .quiz-sec { margin-top: 1.8rem; }
+  .quiz-sec h3 { font-size: 1.4rem; }
+
+  #owner-vtable { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  #owner-vtable th, #owner-vtable td { text-align: left; padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  #owner-vtable th { color: var(--sky); }
+
+  @media (max-width: 760px) {
+    .logo { font-size: 1.3rem; }
+    .menu { display: block; }
+    .links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0.5rem 1.5rem 1rem; }
+    .links.open { display: flex; }
+    .links a { display: block; padding: 0.7rem 0; }
+    .nav-in .btn { padding: 0.45rem 0.9rem; font-size: 0.9rem; }
+    .foot { grid-template-columns: 1fr; }
+    .rings { right: -10%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .char span, .hero .tag, .cta { animation: none; transform: none; opacity: 1; }
+    .rings { display: none; }
+    .ticker-track { animation: none; }
+    .btn, .card, .qbar i { transition: none; }
+  }
+</style>
+<script>try { if (!localStorage.getItem("eagleSiteLogin")) document.documentElement.classList.add("gated"); } catch (e) {}</script>
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="gate-form" novalidate>
+    <svg viewBox="0 0 120 120" width="72" height="72" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#0b2058" stroke="#7fb0ff" stroke-width="3"/><text x="60" y="76" text-anchor="middle" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="46" font-weight="800" fill="#ffffff">QA</text></svg>
+    <h1 id="gate-title">Welcome to QuizArena</h1>
+    <p>Please log in to see the website.</p>
+    <label>Name<input id="g-name" type="text" maxlength="40" autocomplete="name" placeholder="Your name"></label>
+    <label>Phone number<input id="g-phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="One phone number"></label>
+    <label>City or place<input id="g-city" type="text" maxlength="40" autocomplete="address-level2" placeholder="Your city or place"></label>
+    <p class="err" id="g-err" role="alert"></p>
+    <button class="btn" type="submit">Log in</button>
+    <p class="note">Your details are private. They are kept private and are not displayed publicly.</p>
+  </form>
+</div>
+<script>
+// Visitor login: the site opens after a visitor enters name, phone and place.
+// This is its own small script, so it keeps working even if another part of the page has a problem.
+(function () {
+  var KEY = "eagleSiteLogin";
+  var g = function (id) { return document.getElementById(id); };
+  var word = /^[\p{L}\p{M}][\p{L}\p{M} .'-]{1,39}$/u;
+
+  function fillQuizForm() { // the quiz form starts with the same details
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY));
+      if (!d) return;
+      [["q-name", d.name], ["q-phone", d.phone], ["q-city", d.city]].forEach(function (x) {
+        var el = g(x[0]); if (el && !el.value) el.value = x[1];
+      });
+    } catch (e) {}
+  }
+
+  g("gate-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var out = g("g-err");
+    try {
+      var name = g("g-name").value.trim().replace(/\s+/g, " ");
+      var phone = g("g-phone").value.trim().replace(/[\s\-().]/g, "");
+      var city = g("g-city").value.trim().replace(/\s+/g, " ");
+      var fail = function (msg, id) { out.textContent = msg; g(id).focus(); };
+      var textProblem = function (v, label, example) {
+        if (v.length < 2) return "Please type your " + label + ".";
+        if (/\d/.test(v)) return "The " + label + " can't have numbers. Use letters only, for example: " + example + ".";
+        if (/[,\/&;]/.test(v)) return "Type only one " + label + ", with no commas or symbols, for example: " + example + ".";
+        if (!word.test(v)) return "The " + label + " must use letters only, for example: " + example + ".";
+        return "";
+      };
+      var problem = textProblem(name, "name", "Hamdan");
+      if (problem) return fail(problem, "g-name");
+      if (!phone.replace(/\D/g, "")) return fail("Please type your phone number.", "g-phone");
+      if (/[a-z]/i.test(phone)) return fail("The phone number can't have letters.", "g-phone");
+      if (!/^\+?[0-9]{7,15}$/.test(phone)) return fail("Type one phone number with 7 to 15 digits, for example: 9876543210.", "g-phone");
+      problem = textProblem(city, "place", "Tirurangadi");
+      if (problem) return fail(problem, "g-city");
+
+      try { localStorage.setItem(KEY, JSON.stringify({ name: name, phone: phone, city: city })); } catch (err) {}
+      try { if (typeof logToSheet === "function") logToSheet({ action: "visit", name: name, phone: phone, city: city }); } catch (err) {}
+      out.textContent = "";
+      document.documentElement.classList.remove("gated");
+      fillQuizForm();
+      window.scrollTo(0, 0);
+    } catch (err) {
+      out.textContent = "Something went wrong (" + err.message + "). Press Ctrl + Shift + R and try again.";
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    fillQuizForm();
+    var lo = g("logout-link");
+    if (lo) lo.addEventListener("click", function (e) {
+      e.preventDefault();
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      location.hash = "";
+      location.reload();
+    });
+  });
+})();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="q4core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c8dff"/><stop offset="1" stop-color="#123a9c"/></linearGradient></defs>
+  <symbol id="eagle" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="57" fill="#0b2058" stroke="#7fb0ff" stroke-width="3"/>
+    <g id="wing" fill="#7fb0ff">
+      <path d="M58 52 C42 40 24 44 9 62 L23 60 L17 74 L31 68 L27 82 L43 72 L45 86 L57 70 Z"/>
+    </g>
+    <use href="#wing" transform="translate(120 0) scale(-1 1)"/>
+    <path d="M60 44 C51 52 50 72 60 92 C70 72 69 52 60 44 Z" fill="#ffffff"/>
+    <path d="M54 90 L60 108 L66 90 Z" fill="#4c8dff"/>
+    <circle cx="60" cy="37" r="10" fill="#ffffff"/>
+    <path d="M67 36 L80 41 L67 45 Z" fill="#ffd166"/>
+    <circle cx="63" cy="35" r="2" fill="#040d26"/>
+  </symbol>
+</svg>
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#home" aria-label="QuizArena home">QuizArena</a>
+    <ul class="links" id="links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#quiz">Available Quizzes</a></li>
+      <li><a href="#committee">Committee</a></li>
+      <li><a href="#admin">Admin login</a></li>
+    </ul>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</nav>
+
+<main id="home">
+  <header class="hero">
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <span class="season">AL-HUDA presents · Online Quiz Platform</span>
+      <div class="hero-brand"><h1 style="font-size:clamp(3.8rem,13vw,8rem);letter-spacing:-.06em">QuizArena</h1></div>
+      <p class="tag">Challenge Your Mind. Prove Your Knowledge.</p>
+      <div class="cta">
+        <a class="btn" href="#quiz">Explore quizzes</a>
+        <a class="btn ghost" href="#committee">Meet the committee</a>
+      </div>
+    </div>
+  </header>
+
+
+
+  <div class="ticker" aria-hidden="true" hidden><div class="ticker-track" id="ticker"></div></div>
+
+  <section id="about" hidden style="display:none">
+    <div class="wrap">
+      <p class="kicker">01 · About us</p>
+      <h2>More than a team.</h2>
+      <p class="lead">5g is where programmers learn, build and celebrate together. Every project, every event and every challenge becomes part of our story.</p>
+      <div class="stats">
+        <div class="stat"><b id="n-members">0</b><span>Team members</span></div>
+        <div class="stat"><b id="n-events">0</b><span>Event programs</span></div>
+        <div class="stat"><b id="n-teams">0</b><span>Teams</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" hidden style="display:none" style="background: var(--bg2);">
+    <div class="wrap">
+      <p class="kicker">02 · Event programs</p>
+      <h2>Pick your arena.</h2>
+      <p class="lead">Competitions where you can show your skill. Choose a program and register by email.</p>
+      <div class="chips" id="chips" role="group" aria-label="Filter events"></div>
+      <ul class="grid" id="events-grid"></ul>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="wrap">
+      <p class="kicker">03 · Quiz</p>
+      <h2>Test your knowledge.</h2>
+      <p class="lead">Choose a quiz, read the rules, enter your name and beat the clock.</p>
+      <div class="live">
+        <div class="live-main">
+          <svg class="qimg sig" role="img" aria-label="Signal circle emblem of the Islamic Quiz" viewBox="0 0 120 120"><circle class="rip" cx="60" cy="60" r="58"/><circle class="rip r2" cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="58" fill="#040d26"/><circle cx="60" cy="60" r="54" fill="none" stroke="#7fb0ff" stroke-width="3"/><circle cx="60" cy="60" r="45" fill="none" stroke="#4c8dff" stroke-width="2.5" opacity="0.7"/><circle cx="60" cy="60" r="36" fill="url(#q4core)"/><text x="60" y="72" text-anchor="middle" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#ffffff" letter-spacing="-1">QA</text></svg>
+          <div>
+            <span class="live-badge"><i></i>Live now</span>
+            <h3>Islamic Quiz</h3>
+            <p>20 questions in 8 minutes. Test your knowledge with the Islamic Quiz.</p>
+            <p class="note" id="quiz-count"></p>
+          </div>
+        </div>
+        <button class="btn" id="quiz-open" type="button">Quiz now</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="committee" style="background:var(--bg2)">
+    <div class="wrap">
+      <p class="kicker">AL-HUDA · Our committee</p>
+      <h2>The people behind QuizArena.</h2>
+      <p class="lead">Meet the committee supporting our quiz platform and knowledge activities.</p>
+      <ul class="grid" style="margin-top:2rem">
+        <li class="card person leader"><span class="avatar">H</span><div><h3>HANAN</h3><p class="role">President</p></div></li>
+        <li class="card person"><span class="avatar">B</span><div><h3>BAQIR[T]</h3><p class="role">Vice President</p></div></li>
+        <li class="card person"><span class="avatar">J</span><div><h3>JUNAID</h3><p class="role">General Secretary</p></div></li>
+        <li class="card person"><span class="avatar">A</span><div><h3>AMJAD</h3><p class="role">Joint Secretary</p></div></li>
+        <li class="card person"><span class="avatar">A</span><div><h3>AFLAH</h3><p class="role">Treasurer</p></div></li>
+      </ul>
+      <h3 style="font-size:1.5rem;margin:2.5rem 0 1rem">Committee Members</h3>
+      <ul class="grid">
+        <li class="card person"><span class="avatar">H</span><div><h3>HAMDAN</h3><p class="role">Committee Member</p></div></li>
+        <li class="card person"><span class="avatar">I</span><div><h3>IRFAN</h3><p class="role">Committee Member</p></div></li>
+        <li class="card person"><span class="avatar">A</span><div><h3>ALI SHAN</h3><p class="role">Committee Member</p></div></li>
+        <li class="card person"><span class="avatar">R</span><div><h3>RIFAN</h3><p class="role">Committee Member</p></div></li>
+        <li class="card person"><span class="avatar">B</span><div><h3>BARI</h3><p class="role">Committee Member</p></div></li>
+        <li class="card person"><span class="avatar">M</span><div><h3>MUSTHAFA</h3><p class="role">Committee Member</p></div></li>
+        <li class="card person"><span class="avatar">S</span><div><h3>SHEZIN</h3><p class="role">Committee Member</p></div></li>
+        <li class="card person"><span class="avatar">T</span><div><h3>THANSEEH</h3><p class="role">Committee Member</p></div></li>
+        <li class="card person"><span class="avatar">F</span><div><h3>FAIROOZ</h3><p class="role">Committee Member</p></div></li>
+        <li class="card person"><span class="avatar">H</span><div><h3>HADI</h3><p class="role">Committee Member</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="team" hidden style="display:none">
+    <div class="wrap">
+      <p class="kicker">04 · The team</p>
+      <h2>The people behind 5g.</h2>
+      <p class="lead">Three teams, each with its own members, roles and specialties. Pick a team to see who is in it.</p>
+      <div class="chips" id="team-chips" role="group" aria-label="Choose a team"></div>
+      <ul class="grid" id="members"></ul>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <p class="kicker">05 · Contact</p>
+      <h2>Ready to join in?</h2>
+      <p class="lead">Questions, ideas or want to take part? Write to us and the team will reply.</p>
+      <a class="btn" href="mailto:hamdansadath2805@gmail.com?subject=Hello%205g">Email the team</a>
+    </div>
+  </section>
+</main>
+
+<section id="owner-panel" hidden>
+  <div class="wrap">
+    <p class="kicker">Admin only · locked</p>
+    <h2>Admin login</h2>
+    <form class="owner-form" id="owner-form">
+      <input id="owner-key" type="password" placeholder="Admin password" autocomplete="off" aria-label="Admin password">
+      <button class="btn" type="submit">Log in</button>
+      <a class="btn ghost" href="#home">Close</a>
+    </form>
+    <p class="note" id="owner-msg"></p>
+    <div id="owner-out" hidden>
+      <p class="score" id="owner-count"></p>
+      <p class="note" id="owner-sub"></p>
+      <div id="owner-quizzes"></div>
+      <h2 style="margin-top:2.5rem">Website visitors</h2>
+      <p class="score" id="owner-vcount"></p>
+      <div class="table-wrap"><table id="owner-vtable"></table></div>
+      <p style="margin-top:1rem"><button class="btn ghost" id="owner-csv" type="button">Download CSV</button> <button class="btn ghost" id="owner-lock" type="button">Hide entries</button> <button class="btn ghost" id="owner-reset" type="button">Reset this device</button></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h4>QuizArena</h4><p class="lead" style="font-size:1rem">Challenge Your Mind. Prove Your Knowledge. Presented by AL-HUDA.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#home">Home</a></li><li><a href="#quiz">Available Quizzes</a></li><li><a href="#committee">AL-HUDA Committee</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:hamdansadath2805@gmail.com">Email QuizArena</a></li></ul></div>
+    </div>
+    <p class="copy">© 2026 QuizArena · AL-HUDA. All rights reserved. · <a href="#admin">Admin login</a> · <a href="#" id="logout-link">Log out</a></p>
+  </div>
+</footer>
+
+<div class="modal" id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="qt-rules" hidden>
+  <div class="mbox">
+
+    <div id="p-rules" class="panel">
+      <div class="mhead"><svg class="qimg sm sig" aria-hidden="true" viewBox="0 0 120 120"><circle class="rip" cx="60" cy="60" r="58"/><circle class="rip r2" cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="58" fill="#040d26"/><circle cx="60" cy="60" r="54" fill="none" stroke="#7fb0ff" stroke-width="3"/><circle cx="60" cy="60" r="45" fill="none" stroke="#4c8dff" stroke-width="2.5" opacity="0.7"/><circle cx="60" cy="60" r="36" fill="url(#q4core)"/><text x="60" y="72" text-anchor="middle" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#ffffff" letter-spacing="-1">QA</text></svg><h3 id="qt-rules">Rules &amp; Conditions</h3><p id="q-quizname">Please read before you start</p></div>
+      <div class="mbody">
+        <ol class="rules">
+          <li id="r-time">You have 8 minutes in total for all questions. The timer starts when you press Start and cannot be paused.</li>
+          <li>Each question has one correct answer. Select the best option for each question.</li>
+          <li>Once you choose an answer it is final, and you cannot go back to an earlier question.</li>
+          <li>Do not refresh the page or press the back button during the quiz. You may lose your attempt.</li>
+          <li>When the time runs out, the quiz ends automatically. The final screen will only show a thank-you message.</li>
+          <li>Play fair. Do not search the internet or ask anyone for help.</li>
+          <li>Each phone number, and each name with place, can be used only once.</li>
+        </ol>
+        <label for="q-name">Your name</label>
+        <input id="q-name" type="text" maxlength="40" autocomplete="name" placeholder="Enter your name (one name)">
+        <label for="q-phone">Phone number</label>
+        <input id="q-phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="One phone number, for example 9876543210">
+        <label for="q-city">City or place</label>
+        <input id="q-city" type="text" maxlength="40" autocomplete="address-level2" placeholder="One city or place">
+        <label for="q-team">Your class</label>
+        <select id="q-team" required><option value="">Select your class</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Plus One</option><option value="12">Plus Two</option><option value="degree">Degree</option></select>
+        <p class="note">Your phone number and place are private. They are saved privately for the AL-HUDA quiz administrators and never shown on this website or on your result screen. Each phone number can be used only once.</p>
+        <p class="err" id="q-err" role="alert"></p>
+      </div>
+      <div class="mfoot">
+        <button class="btn" id="q-start" type="button">I agree, start the quiz</button>
+        <button class="link" id="q-cancel" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <div id="p-play" class="panel" hidden>
+      <div class="mhead qhead">
+        <span id="q-count">Question 1 of 15</span>
+        <span class="timer" id="q-timer" role="timer">08:00</span>
+      </div>
+      <div class="qbar" aria-hidden="true"><i id="q-bar"></i></div>
+      <div class="mbody">
+        <h3 id="q-text"></h3>
+        <div class="opts" id="q-opts"></div>
+      </div>
+      <div class="mfoot">
+        <button class="btn" id="q-next" type="button">Skip</button>
+        <button class="link" id="q-quit" type="button">Quit the quiz</button>
+      </div>
+    </div>
+
+    <div id="p-result" class="panel result-panel" hidden>
+      <div class="mhead result-head"><div class="result-check" aria-hidden="true">✓</div><h3 id="q-result-title" tabindex="-1">Thank you for participating!</h3><p id="q-result-sub">Your quiz has been submitted.</p></div>
+      <div class="mfoot">
+        <p class="result-note">Your participation has been recorded. You may now close this window.</p>
+        <button class="btn" id="q-close" type="button">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Open chat">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg>
+</button>
+<section class="chat-panel" id="chat-panel" aria-label="QuizArena assistant chat" hidden>
+  <header><b id="chat-title">QuizArena assistant</b><div><button type="button" id="chat-ownerbtn" aria-label="Admin login: see quiz entries" title="Admin login"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button><button type="button" id="chat-lockbtn" aria-label="Lock the chat" title="Lock" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button><button type="button" id="chat-expand" aria-label="Make the chat bigger" title="Bigger">⤢</button><button type="button" id="chat-close" aria-label="Close chat">✕</button></div></header>
+  <div class="chat-lock" id="chat-lock" hidden>
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <h3>Chat is locked</h3>
+    <p>Enter the access code to talk to the assistant.</p>
+    <form id="lock-form"><input id="lock-code" type="password" placeholder="Access code" autocomplete="off" aria-label="Access code"><button class="btn" type="submit">Unlock</button></form>
+    <p class="note" id="lock-msg" role="alert"></p>
+  </div>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="chat-chips" id="chat-chips"></div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" type="text" placeholder="Ask me anything..." autocomplete="off" aria-label="Type your question">
+    <button class="btn" type="submit">Send</button>
+  </form>
+</section>
+
+<script>
+  const EMAIL = "hamdansadath2805@gmail.com";
+
+  // ---------- Events: edit this list (draft text, replace with real details) ----------
+  const events = [
+    { title: "Drawing Competition", cat: "Art",
+      text: "Pencil, ink and color. Draw to a surprise theme given on the day.",
+      date: "To be announced", venue: "To be announced", entry: "Individual" },
+    { title: "Word Fight", cat: "Language",
+      text: "A head-to-head battle of vocabulary, spelling and quick thinking.",
+      date: "To be announced", venue: "To be announced", entry: "Pairs" },
+    { title: "Coding Challenge", cat: "Tech",
+      text: "Solve short programming problems against the clock.",
+      date: "To be announced", venue: "To be announced", entry: "Individual or team" },
+    { title: "Calligraphy", cat: "Art",
+      text: "Show your best lettering with pen and ink on a given line of text.",
+      date: "To be announced", venue: "To be announced", entry: "Individual" },
+    { title: "Poster Making", cat: "Art",
+      text: "Design a poster on a surprise theme using color and bold ideas.",
+      date: "To be announced", venue: "To be announced", entry: "Individual or pairs" },
+    { title: "Story Writing", cat: "Language",
+      text: "Write a short story from a prompt given on the spot.",
+      date: "To be announced", venue: "To be announced", entry: "Individual" },
+    { title: "Debate", cat: "Language",
+      text: "Two sides, one topic. Argue your case and answer your opponents.",
+      date: "To be announced", venue: "To be announced", entry: "Teams of 2" },
+    { title: "Quiz Battle", cat: "Knowledge",
+      text: "Rounds of questions on general knowledge, tech and current events.",
+      date: "To be announced", venue: "To be announced", entry: "Teams of 3" },
+    { title: "Typing Race", cat: "Tech",
+      text: "Type a passage as fast and as accurately as you can.",
+      date: "To be announced", venue: "To be announced", entry: "Individual" }
+  ];
+
+  // ---------- Team: edit this list ----------
+  // Bari, Sinan and Jaseem can be added back here with { name, role }.
+  const team = [
+    { name: "Hamdan", role: "Team Leader & Full-Stack Developer", leader: true,
+      summary: "Plans the work, reviews code and keeps the front end and back end working together as one product.",
+      skills: ["Leadership", "JavaScript", "Git"] },
+    { name: "Hanan", role: "Front-End Developer", summary: "Turns designs into fast, responsive pages that look right on phones and computers.", skills: ["HTML", "CSS", "JavaScript"] },
+    { name: "Rifan", role: "Back-End Developer", summary: "Builds the server logic and APIs that the rest of the team's apps depend on.", skills: ["Node.js", "APIs", "Python"] },
+    { name: "Irfan", role: "Database Engineer", summary: "Designs how data is stored and writes the queries that keep it quick and reliable.", skills: ["SQL", "Data modeling", "MongoDB"] },
+    { name: "Shameel", role: "UI/UX Developer", summary: "Shapes layouts, colors and interactions so the product is clear and easy to use.", skills: ["Figma", "CSS", "Accessibility"] },
+    { name: "Aflah", role: "Mobile App Developer", summary: "Creates apps for Android and iOS from a single codebase.", skills: ["Flutter", "Dart", "Firebase"] },
+    { name: "Adiyy", role: "QA & Test Engineer", summary: "Tests every feature before release and writes automated checks that catch bugs early.", skills: ["Testing", "Debugging", "Jest"] },
+    { name: "Ali", role: "DevOps Engineer", summary: "Sets up deployment and version control so new code goes live smoothly.", skills: ["Git", "CI/CD", "Linux"] },
+    { name: "Hadi", role: "Python & Data Developer", summary: "Writes scripts that clean data and automate repetitive tasks for the team.", skills: ["Python", "Pandas", "Automation"] },
+    { name: "Ashabe", role: "Security Engineer", summary: "Reviews code for weak spots and sets up safe logins and data protection.", skills: ["Security", "Authentication", "Code review"] }
+  ];
+
+  // ---------- All teams: 5g, 3G and 4g ----------
+  // Roles and summaries for 3G and 4g are not filled in yet. Edit them here.
+  const person = (name, leader) => leader
+    ? { name, leader: true, role: "Team Leader", summary: "Leads the team and plans its work.", skills: [] }
+    : { name, role: "Role to be added", summary: "Summary to be added.", skills: [] };
+  const teams = {
+    "5g": team,
+    "3G": [person("Junaid", true), person("Suhail"), person("Amjad"), person("Bari"), person("Fairooz")],
+    "4g": [person("Sayyid Baqir", true), person("Shezin"), person("Thenseeh"), person("Nazim"), person("Anshid")]
+  };
+
+  // ---------- Program for every member (draft: change any name to any event title) ----------
+  const programOf = {
+    Hamdan: "Coding Challenge", Hanan: "Poster Making", Rifan: "Typing Race", Irfan: "Quiz Battle",
+    Shameel: "Drawing Competition", Aflah: "Calligraphy", Adiyy: "Quiz Battle", Ali: "Debate",
+    Hadi: "Coding Challenge", Ashabe: "Word Fight",
+    Junaid: "Debate", Suhail: "Drawing Competition", Amjad: "Word Fight", Bari: "Story Writing", Fairooz: "Poster Making",
+    "Sayyid Baqir": "Quiz Battle", Shezin: "Story Writing", Thenseeh: "Calligraphy", Nazim: "Typing Race", Anshid: "Drawing Competition"
+  };
+  Object.values(teams).flat().forEach(m => { m.program = programOf[m.name] || "To be assigned"; });
+
+  // Stats
+  document.getElementById("n-members").textContent = Object.values(teams).reduce((n, t) => n + t.length, 0);
+  document.getElementById("n-teams").textContent = Object.keys(teams).length;
+  document.getElementById("n-events").textContent = events.length;
+
+  // Ticker (list repeated twice so it loops smoothly)
+  const words = ["Code", "Create", "Compete", "Collaborate"];
+  const one = words.map(w => "✦ 5G · " + w).join("  ");
+  document.getElementById("ticker").innerHTML = "<span>" + one + "</span><span>" + one + "</span>";
+
+  // Events with category filter
+  const grid = document.getElementById("events-grid");
+  const chips = document.getElementById("chips");
+  function showEvents(cat) {
+    grid.innerHTML = "";
+    events.filter(e => cat === "All" || e.cat === cat).forEach(e => {
+      const li = document.createElement("li");
+      li.className = "card";
+      const mail = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Register: " + e.title);
+      li.innerHTML =
+        '<span class="badge">' + e.cat + '</span><h3>' + e.title + '</h3><p>' + e.text + '</p>' +
+        '<ul class="meta"><li><b>Members:</b> ' + (Object.values(teams).flat().filter(m => m.program === e.title).map(m => m.name).join(", ") || "To be assigned") + '</li><li><b>Date:</b> ' + e.date + '</li><li><b>Venue:</b> ' + e.venue + '</li><li><b>Entry:</b> ' + e.entry + '</li></ul>' +
+        '<a class="btn" href="' + mail + '">Register</a>';
+      grid.appendChild(li);
+    });
+  }
+  ["All", ...new Set(events.map(e => e.cat))].forEach((cat, i) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = cat; b.setAttribute("aria-pressed", i === 0);
+    b.onclick = () => {
+      chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+      showEvents(cat);
+    };
+    chips.appendChild(b);
+  });
+  showEvents("All");
+
+  // Team cards with a team picker
+  const list = document.getElementById("members");
+  const teamChips = document.getElementById("team-chips");
+  function showTeam(name) {
+    document.dispatchEvent(new CustomEvent("teamchange", { detail: name }));
+    list.innerHTML = "";
+    teams[name].forEach(m => {
+      const li = document.createElement("li");
+      li.className = "card person" + (m.leader ? " leader" : "");
+      li.innerHTML =
+        '<span class="avatar">' + (m.initial || m.name[0]) + '</span>' +
+        '<div><h3>' + m.name + '</h3><p class="role">' + m.role + '</p><p>' + m.summary + '</p><span class="badge">Program: ' + m.program + '</span>' +
+        (m.skills.length ? '<ul class="tags">' + m.skills.map(t => "<li>" + t + "</li>").join("") + '</ul>' : '') + '</div>';
+      list.appendChild(li);
+    });
+  }
+  Object.keys(teams).forEach((name, i) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = "Team " + name; b.setAttribute("aria-pressed", i === 0);
+    b.onclick = () => {
+      teamChips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+      showTeam(name);
+    };
+    teamChips.appendChild(b);
+  });
+  showTeam("5g");
+
+  // ---------- Quiz (edit the questions here: c = number of the correct answer, starting at 0) ----------
+  let QUIZ_SECONDS = 8 * 60;
+  const eagleQuestions = [
+    { q: "ഇസ്ലാമിലെ സ്തംഭങ്ങൾ (റുക്നുകൾ) എത്രയാണ്?", a: ["4", "5", "6", "7"], c: 1 },
+    { q: "മുസ്ലിംകൾ ഏത് മാസത്തിലാണ് നോമ്പ് അനുഷ്ഠിക്കുന്നത്?", a: ["മുഹറം", "റജബ്", "റമദാൻ", "ശവ്വാൽ"], c: 2 },
+    { q: "നിർബന്ധമായ ദിവസേനയുള്ള നമസ്കാരങ്ങൾ എത്രയാണ്?", a: ["3", "4", "5", "6"], c: 2 },
+    { q: "മുഹമ്മദ് നബി (സ) ജനിച്ചത് ഏത് നഗരത്തിലാണ്?", a: ["മദീന", "മക്ക", "ത്വായിഫ്", "ജറുസലേം"], c: 1 },
+    { q: "ഖുർആനിൽ എത്ര സൂറത്തുകൾ ഉണ്ട്?", a: ["99", "110", "114", "120"], c: 2 },
+    { q: "ഖുർആനിലെ ഏറ്റവും വലിയ സൂറത്ത് ഏതാണ്?", a: ["അൽ-ബഖറ", "ആലു ഇംറാൻ", "അന്നിസാഅ്", "അൽ-മാഇദ"], c: 0 },
+    { q: "നബി (സ) ക്ക് വഹ്യ് (ദിവ്യസന്ദേശം) കൊണ്ടുവന്ന മലക്ക് ആരാണ്?", a: ["മീക്കാഈൽ", "ഇസ്രാഫീൽ", "ജിബ്രീൽ", "അസ്റാഈൽ"], c: 2 },
+    { q: "ആദ്യമായി അവതരിച്ച ആയത്തുകൾ ഏത് സൂറത്തിലേതാണ്?", a: ["അൽ-ഫാതിഹ", "അൽ-അലഖ്", "അൽ-മുദ്ദസ്സിർ", "അൽ-ഇഖ്ലാസ്"], c: 1 },
+    { q: "നമസ്കരിക്കുമ്പോൾ മുസ്ലിംകൾ ഏത് ദിശയിലേക്കാണ് തിരിയുന്നത്?", a: ["മസ്ജിദുന്നബവി", "മസ്ജിദുൽ അഖ്സ", "മക്കയിലെ കഅബ", "അറഫ പർവ്വതം"], c: 2 },
+    { q: "നബി (സ) മക്കയിൽ നിന്ന് ഹിജ്റ പോയത് ഏത് നഗരത്തിലേക്കാണ്?", a: ["മദീന", "ത്വായിഫ്", "ദമസ്കസ്", "കൈറോ"], c: 0 },
+    { q: "സകാത്ത് എന്നാൽ എന്താണ്?", a: ["മക്കയിലേക്കുള്ള തീർത്ഥാടനം", "നിർബന്ധമായ വാർഷിക ദാനം", "നമസ്കാരത്തിനുള്ള വിളി (ബാങ്ക്)", "പ്രത്യേക രാത്രി നമസ്കാരം"], c: 1 },
+    { q: "ഇസ്ലാമിലെ ആദ്യത്തെ മുഅദ്ദിൻ (ബാങ്ക് വിളിക്കുന്നയാൾ) ആരാണ്?", a: ["ബിലാൽ ബിൻ റബാഹ്", "സൽമാനുൽ ഫാരിസി", "അബൂദർറ്", "ഖാലിദ് ബിൻ വലീദ്"], c: 0 },
+    { q: "ബലിപെരുന്നാൾ (ഈദുൽ അദ്ഹ) ഏത് പ്രവാചകൻ തന്റെ മകനെ ബലിയർപ്പിക്കാൻ തയ്യാറായതിനെ അനുസ്മരിക്കുന്നു?", a: ["നൂഹ് (അ)", "മൂസാ (അ)", "ഇബ്രാഹീം (അ)", "യഅ്ഖൂബ് (അ)"], c: 2 },
+    { q: "നബി (സ) ക്ക് ശേഷമുള്ള ആദ്യത്തെ ഖലീഫ ആരായിരുന്നു?", a: ["ഉമർ", "ഉസ്മാൻ", "അലി", "അബൂബക്കർ"], c: 3 },
+    { q: "ഖുർആനിലെ ഏറ്റവും ചെറിയ സൂറത്ത് ഏതാണ്?", a: ["അൽ-ഇഖ്ലാസ്", "അൽ-അസ്ർ", "അന്നസ്ർ", "അൽ-കൗസർ"], c: 3 },
+
+    { q: "ഇസ്ലാമിന്റെ പഞ്ചസ്തംഭങ്ങളിൽ ആദ്യത്തേത് ഏത്?", a: ["നമസ്കാരം", "ശഹാദത്ത് (വിശ്വാസസാക്ഷ്യം)", "സകാത്ത്", "ഹജ്ജ്"], c: 1 },
+    { q: "വിശുദ്ധ ഖുർആനിലെ ഏറ്റവും വലിയ അധ്യായം (സൂറത്ത്) ഏത്?", a: ["അൽ-ഫാത്തിഹ", "അൽ-ബഖറ", "യാസീൻ", "അൽ-ഇഖ്‌ലാസ്"], c: 1 },
+    { q: "ഖുർആനിൽ എത്ര അധ്യായങ്ങളാണുള്ളത്?", a: ["110", "112", "114", "120"], c: 2 },
+    { q: "മുഹമ്മദ് നബി (സ) ജനിച്ച വർഷം ഏത് പേരിൽ അറിയപ്പെടുന്നു?", a: ["ഹിജ്റ വർഷം", "ആനക്കലഹ വർഷം (ആമുൽ ഫീൽ)", "ബദർ വർഷം", "ഫത്ഹ് വർഷം"], c: 1 },
+    { q: "ഇസ്ലാമിക കലണ്ടറിലെ ആദ്യ മാസം ഏത്?", a: ["റമദാൻ", "ശവ്വാൽ", "മുഹറം", "ദുൽഹജ്ജ്"], c: 2 }
+  ];
+
+
+  // ---------- Sports, History and Mixed quizzes (c = number of the correct answer, starting at 0) ----------
+  const sportsQuestions = [
+    { q: "ഒരു ഫുട്ബോൾ ടീമിൽ കളത്തിൽ എത്ര കളിക്കാർ ഉണ്ടാകും?", a: ["9", "10", "11", "12"], c: 2 },
+    { q: "ഒളിമ്പിക്സ് എത്ര വർഷത്തിലൊരിക്കൽ നടക്കുന്നു?", a: ["2 വർഷം", "4 വർഷം", "5 വർഷം", "3 വർഷം"], c: 1 },
+    { q: "ക്രിക്കറ്റിൽ ഒരു ഓവറിൽ എത്ര പന്തുകൾ ഉണ്ട്?", a: ["4", "5", "6", "8"], c: 2 },
+    { q: "2022 ഫിഫ ലോകകപ്പ് നേടിയ രാജ്യം ഏതാണ്?", a: ["ഫ്രാൻസ്", "അർജന്റീന", "ബ്രസീൽ", "ക്രൊയേഷ്യ"], c: 1 },
+    { q: "\"മാസ്റ്റർ ബ്ലാസ്റ്റർ\" എന്നറിയപ്പെടുന്ന ഇന്ത്യൻ ക്രിക്കറ്റ് താരം ആരാണ്?", a: ["വിരാട് കോഹ്ലി", "സച്ചിൻ തെണ്ടുൽക്കർ", "എം.എസ്. ധോണി", "രാഹുൽ ദ്രാവിഡ്"], c: 1 },
+    { q: "വിംബിൾഡൺ ഏത് കായികമത്സരത്തിന്റെ വേദിയാണ്?", a: ["ഫുട്ബോൾ", "ക്രിക്കറ്റ്", "ടെന്നീസ്", "ഹോക്കി"], c: 2 },
+    { q: "ഒരു ചെസ്സ് ബോർഡിൽ ആകെ എത്ര കള്ളികൾ ഉണ്ട്?", a: ["32", "64", "81", "100"], c: 1 },
+    { q: "ഒളിമ്പിക്സ് ചിഹ്നത്തിൽ എത്ര വളയങ്ങൾ ഉണ്ട്?", a: ["4", "5", "6", "7"], c: 1 },
+    { q: "മാരത്തൺ ഓട്ടത്തിന്റെ ദൂരം ഏകദേശം എത്രയാണ്?", a: ["21 കി.മീ", "32 കി.മീ", "42 കി.മീ", "50 കി.മീ"], c: 2 },
+    { q: "ബാസ്കറ്റ്ബോളിൽ ഒരു ടീമിൽ കളത്തിൽ എത്ര കളിക്കാർ ഉണ്ടാകും?", a: ["5", "6", "7", "11"], c: 0 },
+    { q: "2011-ലെ ക്രിക്കറ്റ് ലോകകപ്പ് നേടിയ രാജ്യം ഏതാണ്?", a: ["ശ്രീലങ്ക", "ഇന്ത്യ", "ഓസ്‌ട്രേലിയ", "പാകിസ്ഥാൻ"], c: 1 },
+    { q: "ബാഡ്മിന്റണിൽ പന്തിന് പകരം ഉപയോഗിക്കുന്നത് എന്താണ്?", a: ["റബ്ബർ പന്ത്", "ഷട്ടിൽ കോക്ക്", "ഡിസ്ക്", "ബാറ്റൺ"], c: 1 },
+    { q: "ധ്യാൻ ചന്ദ് ഏത് കായിക ഇനത്തിലെ ഇതിഹാസ താരമാണ്?", a: ["ക്രിക്കറ്റ്", "ഹോക്കി", "ഫുട്ബോൾ", "ഗുസ്തി"], c: 1 },
+    { q: "പുരാതന ഒളിമ്പിക്സ് ആരംഭിച്ച രാജ്യം ഏതാണ്?", a: ["ഇറ്റലി", "ഗ്രീസ്", "ഫ്രാൻസ്", "ഈജിപ്ത്"], c: 1 },
+    { q: "ഇവയിൽ ടെന്നീസിലെ ഗ്രാൻഡ്‌സ്ലാം ടൂർണമെന്റ് അല്ലാത്തത് ഏതാണ്?", a: ["ഓസ്‌ട്രേലിയൻ ഓപ്പൺ", "വിംബിൾഡൺ", "ഫ്രഞ്ച് ഓപ്പൺ", "ഡേവിസ് കപ്പ്"], c: 3 },
+
+    { q: "ഒളിമ്പിക്സ് പതാകയിലെ അഞ്ച് വളയങ്ങൾ എന്തിനെ സൂചിപ്പിക്കുന്നു?", a: ["അഞ്ച് സമുദ്രങ്ങൾ", "അഞ്ച് ഭൂഖണ്ഡങ്ങൾ", "അഞ്ച് കായിക ഇനങ്ങൾ", "അഞ്ച് വർഷങ്ങൾ"], c: 1 },
+    { q: "ക്രിക്കറ്റിൽ ‘ലിറ്റിൽ മാസ്റ്റർ’ എന്നറിയപ്പെടുന്നത് ആര്?", a: ["വിരാട് കോഹ്‌ലി", "സച്ചിൻ ടെണ്ടുൽക്കർ", "സുനിൽ ഗവാസ്കർ", "കപിൽ ദേവ്"], c: 2 },
+    { q: "ഫുട്ബോളിൽ ഒരു ടീമിൽ കളിക്കളത്തിലുള്ള പരമാവധി കളിക്കാരുടെ എണ്ണം?", a: ["9", "10", "11", "12"], c: 2 },
+    { q: "ഇന്ത്യയുടെ ദേശീയ കായിക വിനോദമായി പൊതുവെ പരാമർശിക്കപ്പെടുന്നത് ഏത്?", a: ["ക്രിക്കറ്റ്", "ഹോക്കി", "കബഡി", "ബാഡ്മിന്റൺ"], c: 1 },
+    { q: "ബാസ്കറ്റ്ബോളിൽ ഒരു ടീമിൽ കളിക്കളത്തിലുള്ള കളിക്കാരുടെ എണ്ണം?", a: ["5", "6", "7", "8"], c: 0 }
+  ];
+  const historyQuestions = [
+    { q: "ഇന്ത്യയുടെ ആദ്യ പ്രധാനമന്ത്രി ആരാണ്?", a: ["ജവഹർലാൽ നെഹ്റു", "സർദാർ പട്ടേൽ", "മഹാത്മാ ഗാന്ധി", "ലാൽ ബഹദൂർ ശാസ്ത്രി"], c: 0 },
+    { q: "ജാലിയൻവാലാബാഗ് കൂട്ടക്കൊല നടന്ന വർഷം ഏതാണ്?", a: ["1905", "1919", "1930", "1942"], c: 1 },
+    { q: "താജ്മഹൽ പണികഴിപ്പിച്ചത് ആരാണ്?", a: ["അക്ബർ", "ഷാജഹാൻ", "ഔറംഗസീബ്", "ജഹാംഗീർ"], c: 1 },
+    { q: "ഒന്നാം ലോകമഹായുദ്ധം ആരംഭിച്ച വർഷം ഏതാണ്?", a: ["1905", "1914", "1918", "1939"], c: 1 },
+    { q: "1498-ൽ കോഴിക്കോട്ട് കടൽമാർഗം എത്തിയ പോർച്ചുഗീസ് നാവികൻ ആരാണ്?", a: ["വാസ്കോ ഡ ഗാമ", "കൊളംബസ്", "മഗല്ലൻ", "ക്യാപ്റ്റൻ കുക്ക്"], c: 0 },
+    { q: "ക്വിറ്റ് ഇന്ത്യ സമരം ആരംഭിച്ച വർഷം ഏതാണ്?", a: ["1930", "1940", "1942", "1947"], c: 2 },
+    { q: "അമേരിക്കയുടെ ആദ്യ പ്രസിഡന്റ് ആരാണ്?", a: ["എബ്രഹാം ലിങ്കൺ", "ജോർജ് വാഷിംഗ്ടൺ", "തോമസ് ജെഫേഴ്സൺ", "ജോൺ ആഡംസ്"], c: 1 },
+    { q: "ഇന്ത്യയുടെ ഭരണഘടന നിലവിൽ വന്ന (റിപ്പബ്ലിക് ദിനം) വർഷം ഏതാണ്?", a: ["1947", "1949", "1950", "1952"], c: 2 },
+    { q: "\"ഇന്ത്യയുടെ ഉരുക്കു മനുഷ്യൻ\" എന്നറിയപ്പെടുന്നത് ആരാണ്?", a: ["സർദാർ വല്ലഭായ് പട്ടേൽ", "ജവഹർലാൽ നെഹ്റു", "ബാലഗംഗാധര തിലക്", "സുഭാഷ് ചന്ദ്രബോസ്"], c: 0 },
+    { q: "പ്ലാസി യുദ്ധം നടന്ന വർഷം ഏതാണ്?", a: ["1757", "1764", "1857", "1761"], c: 0 },
+    { q: "ഇന്ത്യയിൽ മുഗൾ സാമ്രാജ്യം സ്ഥാപിച്ചത് ആരാണ്?", a: ["അക്ബർ", "ബാബർ", "ഷാജഹാൻ", "ഔറംഗസേബ്"], c: 1 },
+    { q: "ഉപ്പ് സത്യാഗ്രഹം (ദണ്ഡി മാർച്ച്) നയിച്ചത് ആരാണ്?", a: ["ജവഹർലാൽ നെഹ്റു", "മഹാത്മാ ഗാന്ധി", "സുഭാഷ് ചന്ദ്രബോസ്", "ഭഗത് സിംഗ്"], c: 1 },
+    { q: "രണ്ടാം ലോകമഹായുദ്ധം അവസാനിച്ച വർഷം ഏതാണ്?", a: ["1939", "1943", "1945", "1950"], c: 2 },
+    { q: "ഇന്ത്യയുടെ ആദ്യ രാഷ്ട്രപതി ആരായിരുന്നു?", a: ["ഡോ. എസ്. രാധാകൃഷ്ണൻ", "ഡോ. രാജേന്ദ്ര പ്രസാദ്", "സാക്കിർ ഹുസൈൻ", "ജവഹർലാൽ നെഹ്റു"], c: 1 },
+    { q: "കേരള സംസ്ഥാനം രൂപീകൃതമായ വർഷം ഏതാണ്?", a: ["1947", "1950", "1956", "1962"], c: 2 },
+
+    { q: "ഇന്ത്യയുടെ സ്വാതന്ത്ര്യദിനം ഏത് വർഷമാണ്?", a: ["1945", "1947", "1950", "1942"], c: 1 },
+    { q: "ഇന്ത്യൻ ഭരണഘടന നിലവിൽ വന്ന വർഷം?", a: ["1947", "1949", "1950", "1952"], c: 2 },
+    { q: "‘ഇന്ത്യൻ അച്ചടിയുടെ പിതാവ്’ എന്നറിയപ്പെടുന്നത് ആര്?", a: ["രാജാ റാം മോഹൻ റോയ്", "വാസ്കോ ഡ ഗാമ", "ഗാന്ധിജി", "ലോർഡ് കഴ്സൺ"], c: 0 },
+    { q: "വാസ്കോ ഡ ഗാമ കോഴിക്കോട് കാപ്പാടിൽ എത്തിയത് ഏത് വർഷമാണ്?", a: ["1492", "1498", "1502", "1510"], c: 1 },
+    { q: "ഒന്നാം ലോകമഹായുദ്ധം ആരംഭിച്ച വർഷം?", a: ["1912", "1914", "1918", "1939"], c: 1 }
+  ];
+  const scienceQuestions = [
+    { q: "സസ്യങ്ങൾ പ്രകാശസംശ്ലേഷണത്തിന് പ്രധാനമായും ആഗിരണം ചെയ്യുന്ന വാതകം ഏതാണ്?", a: ["ഓക്സിജൻ", "കാർബൺ ഡൈഓക്സൈഡ്", "നൈട്രജൻ", "ഹൈഡ്രജൻ"], c: 1 },
+    { q: "മനുഷ്യശരീരത്തിലെ ഏറ്റവും വലിയ അവയവം ഏതാണ്?", a: ["ഹൃദയം", "കരൾ", "ത്വക്ക്", "ശ്വാസകോശം"], c: 2 },
+    { q: "ജലത്തിന്റെ തിളനില സാധാരണ അന്തരീക്ഷമർദ്ദത്തിൽ എത്രയാണ്?", a: ["0°C", "50°C", "100°C", "150°C"], c: 2 },
+    { q: "സസ്യങ്ങൾക്ക് പച്ചനിറം നൽകുന്ന വർണ്ണകം ഏതാണ്?", a: ["ഹീമോഗ്ലോബിൻ", "ക്ലോറോഫിൽ", "മെലാനിൻ", "കരോട്ടിൻ"], c: 1 },
+    { q: "ഭൂമിയുടെ സ്വാഭാവിക ഉപഗ്രഹം ഏതാണ്?", a: ["ചൊവ്വ", "ചന്ദ്രൻ", "ശുക്രൻ", "സൂര്യൻ"], c: 1 },
+    { q: "വൈദ്യുത പ്രവാഹത്തിന്റെ SI യൂണിറ്റ് ഏതാണ്?", a: ["വോൾട്ട്", "വാട്ട്", "ആംപിയർ", "ഓം"], c: 2 },
+    { q: "മനുഷ്യർ ശ്വസിക്കുമ്പോൾ ശരീരത്തിന് ആവശ്യമായ വാതകം ഏതാണ്?", a: ["ഓക്സിജൻ", "കാർബൺ ഡൈഓക്സൈഡ്", "ഹീലിയം", "മീഥേൻ"], c: 0 },
+    { q: "ശബ്ദം സഞ്ചരിക്കാത്ത മാധ്യമം ഏതാണ്?", a: ["വായു", "വെള്ളം", "ഇരുമ്പ്", "ശൂന്യത"], c: 3 },
+    { q: "സൂര്യപ്രകാശത്തിൽ നിന്ന് ശരീരത്തിൽ നിർമ്മിക്കപ്പെടാൻ സഹായിക്കുന്ന വിറ്റാമിൻ ഏതാണ്?", a: ["വിറ്റാമിൻ A", "വിറ്റാമിൻ B12", "വിറ്റാമിൻ C", "വിറ്റാമിൻ D"], c: 3 },
+    { q: "രക്തത്തിന് ചുവപ്പ് നിറം നൽകുന്ന ഘടകം ഏതാണ്?", a: ["പ്ലാസ്മ", "ഹീമോഗ്ലോബിൻ", "പ്ലേറ്റ്ലെറ്റുകൾ", "വെള്ളരക്താണുക്കൾ"], c: 1 },
+    { q: "ഒരു വസ്തുവിന്റെ വേഗത അളക്കാനുള്ള SI യൂണിറ്റ് ഏതാണ്?", a: ["മീറ്റർ", "മീറ്റർ/സെക്കൻഡ്", "കിലോഗ്രാം", "സെക്കൻഡ്"], c: 1 },
+    { q: "ഭൂമിയുടെ അന്തരീക്ഷത്തിൽ ഏറ്റവും കൂടുതലുള്ള വാതകം ഏതാണ്?", a: ["ഓക്സിജൻ", "കാർബൺ ഡൈഓക്സൈഡ്", "നൈട്രജൻ", "ആർഗൺ"], c: 2 },
+    { q: "ആസിഡ് നീല ലിറ്റ്മസ് പേപ്പറിനെ ഏത് നിറമാക്കും?", a: ["ചുവപ്പ്", "പച്ച", "മഞ്ഞ", "നീല"], c: 0 },
+    { q: "സസ്യങ്ങളുടെ ഏത് ഭാഗമാണ് മണ്ണിൽ നിന്ന് വെള്ളവും ധാതുക്കളും ആഗിരണം ചെയ്യുന്നത്?", a: ["ഇല", "പൂവ്", "വേര്", "കായ്"], c: 2 },
+    { q: "ബലത്തിന്റെ SI യൂണിറ്റ് ഏതാണ്?", a: ["ജൂൾ", "ന്യൂട്ടൺ", "പാസ്കൽ", "വാട്ട്"], c: 1 },
+
+    { q: "ജലത്തിന്റെ രാസസൂത്രം ഏത്?", a: ["CO2", "H2O", "O2", "NaCl"], c: 1 },
+    { q: "മനുഷ്യശരീരത്തിലെ ഏറ്റവും വലിയ അവയവം ഏത്?", a: ["കരൾ", "ത്വക്ക്", "ശ്വാസകോശം", "തലച്ചോർ"], c: 1 },
+    { q: "പ്രകാശത്തിന്റെ വേഗത ഏറ്റവും കൂടുതൽ ഏതിലാണ്?", a: ["ജലം", "ഗ്ലാസ്", "ശൂന്യാകാശം", "വായു"], c: 2 },
+    { q: "സസ്യങ്ങളിൽ പ്രകാശസംശ്ലേഷണം നടക്കുന്ന ഭാഗം?", a: ["വേര്", "ഇല (ഹരിതകം)", "പൂവ്", "തണ്ട്"], c: 1 },
+    { q: "വൈദ്യുത പ്രതിരോധം അളക്കുന്ന യൂണിറ്റ് ഏത്?", a: ["വോൾട്ട്", "ആമ്പിയർ", "ഓം", "വാട്ട്"], c: 2 }
+  ];
+
+  const mixedQuestions = [
+    { q: "ഇന്ത്യയുടെ ദേശീയ പക്ഷി ഏതാണ്?", a: ["മയിൽ", "തത്ത", "കാക്ക", "കുയിൽ"], c: 0 },
+    { q: "ഒരു സാധാരണ വർഷത്തിൽ എത്ര ദിവസങ്ങളുണ്ട്?", a: ["360", "364", "365", "366"], c: 2 },
+    { q: "ജലത്തിന്റെ രാസസൂത്രം എന്താണ്?", a: ["CO2", "H2O", "O2", "NaCl"], c: 1 },
+    { q: "ലോകത്തിലെ ഏറ്റവും ഉയരം കൂടിയ കൊടുമുടി ഏതാണ്?", a: ["കാഞ്ചൻജംഗ", "എവറസ്റ്റ്", "കെ 2", "അന്നപൂർണ"], c: 1 },
+    { q: "കേരളത്തിന്റെ തലസ്ഥാനം ഏതാണ്?", a: ["കൊച്ചി", "കോഴിക്കോട്", "തിരുവനന്തപുരം", "തൃശ്ശൂർ"], c: 2 },
+    { q: "ഒരു ദിവസത്തിൽ എത്ര മണിക്കൂറുകളുണ്ട്?", a: ["12", "24", "36", "48"], c: 1 },
+    { q: "മഴവില്ലിൽ എത്ര നിറങ്ങളുണ്ട്?", a: ["5", "6", "7", "8"], c: 2 },
+    { q: "സൂര്യൻ ഉദിക്കുന്ന ദിശ ഏതാണ്?", a: ["പടിഞ്ഞാറ്", "വടക്ക്", "കിഴക്ക്", "തെക്ക്"], c: 2 },
+    { q: "ടെലിഫോൺ കണ്ടുപിടിച്ചത് ആരാണ്?", a: ["തോമസ് എഡിസൺ", "അലക്സാണ്ടർ ഗ്രഹാം ബെൽ", "ഐസക് ന്യൂട്ടൺ", "നിക്കോള ടെസ്ല"], c: 1 },
+    { q: "കമ്പ്യൂട്ടറിന്റെ \"തലച്ചോറ്\" എന്നറിയപ്പെടുന്ന ഭാഗം ഏതാണ്?", a: ["മോണിറ്റർ", "കീബോർഡ്", "സിപിയു (CPU)", "മൗസ്"], c: 2 },
+    { q: "ഇന്ത്യയുടെ തലസ്ഥാനം ഏതാണ്?", a: ["മുംബൈ", "ന്യൂ ഡൽഹി", "കൊൽക്കത്ത", "ചെന്നൈ"], c: 1 },
+    { q: "സൂര്യനോട് ഏറ്റവും അടുത്തുള്ള ഗ്രഹം ഏതാണ്?", a: ["ശുക്രൻ", "ഭൂമി", "ബുധൻ", "ചൊവ്വ"], c: 2 },
+    { q: "ഇന്ത്യയുടെ ദേശീയ മൃഗം ഏതാണ്?", a: ["സിംഹം", "ആന", "കടുവ", "പുള്ളിപ്പുലി"], c: 2 },
+    { q: "\"ഗീതാഞ്ജലി\" എഴുതിയത് ആരാണ്?", a: ["ബങ്കിം ചന്ദ്ര ചാറ്റർജി", "രബീന്ദ്രനാഥ ടാഗോർ", "പ്രേംചന്ദ്", "സരോജിനി നായിഡു"], c: 1 },
+    { q: "പ്രായപൂർത്തിയായ ഒരാളുടെ ശരീരത്തിൽ എത്ര എല്ലുകളുണ്ട്?", a: ["106", "206", "306", "406"], c: 1 },
+
+    { q: "ലോകത്തിലെ ഏറ്റവും വലിയ ഭൂഖണ്ഡം ഏത്?", a: ["ആഫ്രിക്ക", "ഏഷ്യ", "യൂറോപ്പ്", "വടക്കേ അമേരിക്ക"], c: 1 },
+    { q: "ഇന്ത്യയിലെ ഏറ്റവും നീളം കൂടിയ നദി ഏത്?", a: ["യമുന", "ഗോദാവരി", "ഗംഗ", "ബ്രഹ്മപുത്ര"], c: 2 },
+    { q: "കേരളത്തിന്റെ തലസ്ഥാനം ഏത്?", a: ["കൊച്ചി", "കോഴിക്കോട്", "തിരുവനന്തപുരം", "തൃശ്ശൂർ"], c: 2 },
+    { q: "ഐക്യരാഷ്ട്രസഭയുടെ (UN) ആസ്ഥാനം എവിടെയാണ്?", a: ["ജനീവ", "ന്യൂയോർക്ക്", "പാരീസ്", "ലണ്ടൻ"], c: 1 },
+    { q: "ലോകത്തിലെ ഏറ്റവും ചെറിയ രാജ്യം ഏത്?", a: ["മൊണാക്കോ", "വത്തിക്കാൻ സിറ്റി", "നൗറു", "സാൻ മറീനോ"], c: 1 }
+  ];
+
+  // All quizzes on the site. To add another one, copy a line and give it its own questions.
+  const QUIZZES = {
+    eagle:  { name: "Islamic Quiz", seconds: 8 * 60, questions: eagleQuestions },
+    sports:  { name: "Sports Quiz",  seconds: 8 * 60, questions: sportsQuestions,  blurb: "Football, cricket, the Olympics and more.", glyph: '<circle cx="60" cy="60" r="21" fill="#ffffff"/><polygon points="60,49 70,56 66,68 54,68 50,56" fill="#123a9c"/>' },
+    history: { name: "History Quiz", seconds: 8 * 60, questions: historyQuestions, blurb: "Test what you know about the past.", glyph: '<path d="M37 52 L60 38 L83 52 Z" fill="#ffffff"/><rect x="42" y="55" width="7" height="22" fill="#ffffff"/><rect x="56.5" y="55" width="7" height="22" fill="#ffffff"/><rect x="71" y="55" width="7" height="22" fill="#ffffff"/><rect x="37" y="79" width="46" height="5" fill="#ffffff"/>' },
+    mixed:   { name: "General Knowledge Quiz",   seconds: 8 * 60, questions: mixedQuestions,   blurb: "A bit of everything: science, places and daily life.", glyph: '<text x="60" y="75" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff">?</text>' },
+    science: { name: "Science Quiz", seconds: 8 * 60, questions: scienceQuestions, blurb: "Explore biology, physics, chemistry and space.", glyph: '<circle cx="60" cy="60" r="25" fill="none" stroke="#ffffff" stroke-width="5"/><circle cx="60" cy="60" r="8" fill="#ffffff"/><ellipse cx="60" cy="60" rx="43" ry="17" fill="none" stroke="#ffffff" stroke-width="3" transform="rotate(45 60 60)"/><ellipse cx="60" cy="60" rx="43" ry="17" fill="none" stroke="#ffffff" stroke-width="3" transform="rotate(-45 60 60)"/>' }
+  };
+  let quiz = eagleQuestions, currentQuizId = "eagle", currentQuizName = "Islamic Quiz";
+
+  // Cards for the quizzes that have a "glyph" are made here, so adding a quiz only needs a new line in QUIZZES.
+  (function () {
+    const holder = document.getElementById("quiz-open").closest(".live").parentNode;
+    Object.keys(QUIZZES).forEach(id => {
+      const q = QUIZZES[id];
+      if (!q.glyph) return; // the Islamic Quiz card is already in the page
+      const card = document.createElement("div");
+      card.className = "live";
+      card.innerHTML =
+        '<div class="live-main"><svg class="qimg sig" role="img" aria-label="' + q.name + ' emblem" viewBox="0 0 120 120">' +
+        '<circle class="rip" cx="60" cy="60" r="58"/><circle class="rip r2" cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="58" fill="#040d26"/>' +
+        '<circle cx="60" cy="60" r="54" fill="none" stroke="#7fb0ff" stroke-width="3"/><circle cx="60" cy="60" r="45" fill="none" stroke="#4c8dff" stroke-width="2.5" opacity="0.7"/>' +
+        '<circle cx="60" cy="60" r="36" fill="url(#q4core)"/>' + q.glyph + '</svg>' +
+        '<div><span class="live-badge"><i></i>Live now</span><h3>' + q.name + '</h3>' +
+        '<p>' + q.questions.length + ' questions in ' + (q.seconds / 60) + ' minutes. ' + q.blurb + '</p>' +
+        '<p class="note" id="quiz-count-' + id + '"></p></div></div>' +
+        '<button class="btn" id="quiz-open-' + id + '" type="button">Quiz now</button>';
+      holder.appendChild(card);
+      card.querySelector("button").onclick = () => openQuiz(id);
+    });
+  })();
+
+  const $ = id => document.getElementById(id);
+  const modal = $("quiz-modal");
+  let qi = 0, answers = [], endAt = 0, left = QUIZ_SECONDS, ticker = null, player = {};
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  const warn = e => { e.preventDefault(); e.returnValue = ""; };
+  const panel = name => ["rules", "play", "result"].forEach(n => { $("p-" + n).hidden = n !== name; });
+
+
+  function openQuiz(id) {
+    const q = QUIZZES[id];
+    currentQuizId = id; currentQuizName = q.name; quiz = q.questions; QUIZ_SECONDS = q.seconds;
+    $("q-quizname").textContent = q.name + " · please read before you start";
+    $("r-time").textContent = "You have " + (q.seconds / 60) + " minutes in total for all " + q.questions.length + " questions. The timer starts when you press Start and cannot be paused.";
+    modal.hidden = false; document.body.style.overflow = "hidden"; $("q-err").textContent = ""; panel("rules"); $("q-name").focus(); }
+  function closeQuiz() { modal.hidden = true; document.body.style.overflow = ""; }
+  function stopTimer() { clearInterval(ticker); window.removeEventListener("beforeunload", warn); }
+
+  function tick() {
+    left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+    $("q-timer").textContent = fmt(left);
+    $("q-timer").classList.toggle("low", left <= 60);
+    if (left <= 0) finish(true);
+  }
+
+  function nextLabel() {
+    const last = qi === quiz.length - 1, done = answers[qi] !== undefined;
+    return done ? (last ? "Finish quiz" : "Next question") : (last ? "Skip and finish" : "Skip");
+  }
+
+  function showQ() {
+    const q = quiz[qi];
+    $("q-count").textContent = "Question " + (qi + 1) + " of " + quiz.length;
+    $("q-bar").style.width = (qi / quiz.length * 100) + "%";
+    $("q-text").textContent = q.q;
+    $("q-opts").innerHTML = "";
+    q.a.forEach((text, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = text;
+      b.onclick = () => pick(i, b);
+      $("q-opts").appendChild(b);
+    });
+    $("q-next").textContent = nextLabel();
+  }
+
+  function pick(i, btn) {
+    if (answers[qi] !== undefined) return;
+    answers[qi] = i;
+    $("q-opts").querySelectorAll(".opt").forEach(o => { o.disabled = true; });
+    btn.classList.add("chosen");
+    $("q-next").textContent = nextLabel();
+    $("q-next").focus();
+  }
+
+  function next() {
+    if (answers[qi] === undefined) answers[qi] = -1;
+    if (qi === quiz.length - 1) finish(false); else { qi++; showQ(); }
+  }
+
+  // ----- Count how many times the quiz was taken (saved in this browser only) -----
+  const countKeyFor = id => "eagleQuizTaken" + (id === "eagle" ? "" : "_" + id);
+  const takenFor = id => { try { return parseInt(localStorage.getItem(countKeyFor(id)), 10) || 0; } catch (e) { return 0; } };
+  function bumpTaken() { const n = takenFor(currentQuizId) + 1; try { localStorage.setItem(countKeyFor(currentQuizId), n); } catch (e) {} return n; }
+  function showTaken() {
+    Object.keys(QUIZZES).forEach(id => {
+      const el = id === "eagle" ? "quiz-count" : "quiz-count-" + id;
+      const n = takenFor(id);
+      if ($(el)) $(el).textContent = n ? "Taken " + n + (n === 1 ? " time" : " times") + " on this device." : "";
+    });
+  }
+  showTaken();
+
+  // Paste your Google Apps Script address here to save every entry in your private Google Sheet.
+  // With it, "only once" works across all devices, and only you can see the list. Leave empty to use this device only.
+  const LOG_URL = "https://script.google.com/macros/s/AKfycbzvYiYORCE4KV-4rmqBB3DrGBTReJbKn_vySFwbRA_gpI1LEC-jYxf8zRHWjQDT5gkC/exec";
+  function logToSheet(obj) {
+    if (!LOG_URL) return;
+    fetch(LOG_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(obj) }).catch(() => {});
+  }
+
+
+  // ----- Each phone number, and each name with place, can be used only once (checked on this device) -----
+  // Set to false while you are testing, so you can try the quiz again and again.
+  const ONE_ATTEMPT_PER_PERSON = true;
+  const usedKey = () => "eagleQuizUsed" + (currentQuizId === "eagle" ? "" : "_" + currentQuizId);
+  // Small scrambler, so the saved list does not show real phone numbers or names
+  function scramble(str) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  const usedList = () => { try { return JSON.parse(localStorage.getItem(usedKey())) || []; } catch (e) { return []; } };
+  const saveUsed = list => { try { localStorage.setItem(usedKey(), JSON.stringify(list)); } catch (e) {} };
+
+  async function startQuiz() {
+    const name = $("q-name").value.trim().replace(/\s+/g, " ");
+    const phone = $("q-phone").value.trim().replace(/[\s\-().]/g, "");
+    const city = $("q-city").value.trim().replace(/\s+/g, " ");
+    const studentClass = $("q-team").value;
+    const fail = (msg, id) => { $("q-err").textContent = msg; $(id).focus(); };
+    // each field takes exactly one value: no commas, slashes, "and", or second numbers
+    if (!/^[\p{L}\p{M}][\p{L}\p{M} .'-]{1,39}$/u.test(name) || /[,\/&;]/.test(name) || /\s(and|&)\s/i.test(name)) return fail("Enter one name, using letters only.", "q-name");
+    if (!/^\+?[0-9]{7,15}$/.test(phone)) return fail("Enter one phone number, using digits only (for example 9876543210).", "q-phone");
+    if (!/^[\p{L}\p{M}][\p{L}\p{M} .'-]{1,39}$/u.test(city) || /[,\/&;]/.test(city)) return fail("Enter one city or place, using letters only.", "q-city");
+    if (!studentClass) return fail("Please select your class (Class 8 to Degree).", "q-team");
+    if (LOG_URL) { // ask the private sheet if this phone, or this name with place, was already used
+      const btn = $("q-start");
+      btn.disabled = true; $("q-err").textContent = "Checking your details...";
+      let used = "";
+      try { used = (await (await fetch(LOG_URL + "?" + new URLSearchParams({ name, phone, city, quiz: currentQuizName }))).json()).used; }
+      catch (err) { btn.disabled = false; return fail("Could not check your details. Check your internet and try again.", "q-name"); }
+      btn.disabled = false;
+      if (used === "phone") return fail("This phone number has already been used. Each phone number can be used only once.", "q-phone");
+      if (used === "person") return fail("This name and place have already been used. Each person can take the quiz only once.", "q-name");
+    }
+    if (ONE_ATTEMPT_PER_PERSON) {
+      const phoneKey = "p" + scramble(phone.replace(/\D/g, "").slice(-10));
+      const personKey = "n" + scramble(name.toLowerCase() + "|" + city.toLowerCase());
+      const used = usedList();
+      if (used.includes(phoneKey)) return fail("This phone number has already been used. Each phone number can be used only once.", "q-phone");
+      if (used.includes(personKey)) return fail("This name and place have already been used. Each person can take the quiz only once.", "q-name");
+      saveUsed(used.concat(phoneKey, personKey)); // marked as used when the quiz starts
+    }
+    $("q-err").textContent = "";
+    player = { name, phone, city, studentClass, team: studentClass, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+    logToSheet({ action: "start", id: player.id, name, phone, city, class: player.studentClass, team: player.studentClass, quiz: currentQuizName });
+    qi = 0; answers = [];
+    endAt = Date.now() + QUIZ_SECONDS * 1000;
+    panel("play"); showQ(); tick();
+    ticker = setInterval(tick, 1000);
+    window.addEventListener("beforeunload", warn);
+  }
+
+  function finish(timeUp) {
+    stopTimer();
+    const used = Math.min(QUIZ_SECONDS, QUIZ_SECONDS - left);
+    quiz.forEach((_, i) => { if (answers[i] === undefined) answers[i] = -1; });
+    const score = quiz.filter((q, i) => answers[i] === q.c).length;
+    logToSheet({ action: "finish", id: player.id, score, time: used });
+    const attempts = bumpTaken(); showTaken();
+    $("q-result-title").textContent = "Thank you!";
+    $("q-result-sub").textContent = "Thank you for participating in the " + currentQuizName + ".";
+    // Older versions had optional score/review elements; do not let their absence
+    // interrupt completion before the thank-you panel is displayed.
+    if ($("q-score")) $("q-score").textContent = "";
+    if ($("q-taken")) $("q-taken").textContent = "";
+    if ($("q-review")) $("q-review").innerHTML = "";
+    panel("result");
+    // Bring the confirmation panel into view on both desktop and mobile.
+    $("quiz-modal").scrollTop = 0;
+    $("p-result").scrollTop = 0;
+    requestAnimationFrame(() => {
+      const title = $("q-result-title");
+      if (title) title.focus({ preventScroll: true });
+    });
+  }
+
+  $("quiz-open").onclick = () => openQuiz("eagle");
+  $("q-start").onclick = startQuiz;
+  $("q-cancel").onclick = closeQuiz;
+  $("q-next").onclick = next;
+  $("q-quit").onclick = () => { if (confirm("Quit the quiz? Your attempt will be lost.")) { stopTimer(); closeQuiz(); } };
+  $("q-close").onclick = closeQuiz;
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden && !$("p-rules").hidden) closeQuiz(); });
+
+  // Mobile menu
+  const menu = document.getElementById("menu"), links = document.getElementById("links");
+  menu.onclick = () => menu.setAttribute("aria-expanded", links.classList.toggle("open"));
+  links.addEventListener("click", e => { if (e.target.tagName === "A") { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+
+
+  // ---------- QuizArena assistant (simple question-and-answer bot, no AI service) ----------
+  (function () {
+    const fab = document.getElementById("chat-fab"), panel = document.getElementById("chat-panel");
+    const log = document.getElementById("chat-log"), chips = document.getElementById("chat-chips");
+    const form = document.getElementById("chat-form"), input = document.getElementById("chat-input");
+    const mail = '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>';
+    const allMembers = Object.entries(teams).flatMap(([team, list]) => list.map(m => ({ ...m, team })));
+    let greeted = false;
+    // Paste your Cloudflare Worker address here to turn on the real AI (see the setup steps). Leave empty to use Wikipedia.
+    const AI_URL = "";
+    // Chat lock: visitors must enter an access code before they can use the chat.
+    // With the AI helper on, the code is checked by your Worker (add a secret called CHAT_CODE), so it stays secret.
+    // Without the AI helper, you can set a code below, but it is visible in the page source, so it is a weak lock.
+    const CHAT_LOCK = false; // set to true only if you want visitors to need a code before they can use the chat
+    const LOCAL_CHAT_CODE = "";
+    let chatCode = "";
+    try { chatCode = sessionStorage.getItem("eagleChatCode") || ""; } catch (e) {}
+    let unlocked = !CHAT_LOCK || chatCode !== "";
+    const chatHistory = [];
+    let currentTeam = "5g"; // changes when a team is picked in the Team section
+    const title = document.getElementById("chat-title");
+    document.addEventListener("teamchange", e => {
+      currentTeam = e.detail;
+      title.textContent = currentTeam + " assistant";
+      panel.setAttribute("aria-label", currentTeam + " assistant chat");
+      if (greeted) add("You are now chatting with the " + currentTeam + " assistant. Ask me about team " + currentTeam + ".", "bot");
+    });
+
+    function add(text, who) {
+      const d = document.createElement("div");
+      d.className = "msg " + who;
+      if (who === "bot") d.innerHTML = text; else d.textContent = text;
+      log.appendChild(d); log.scrollTop = log.scrollHeight;
+    }
+    function eventInfo(e) {
+      const who = allMembers.filter(m => m.program === e.title).map(m => m.name).join(", ") || "not assigned yet";
+      return "<b>" + e.title + "</b> (" + e.cat + "): " + e.text + "<br>Entry: " + e.entry + "<br>Date: " + e.date + " · Venue: " + e.venue + "<br>Members: " + who + "<br>To register, click Register on its card in the Events section.";
+    }
+    function reply(raw) {
+      const t = " " + raw.toLowerCase().replace(/[^a-z0-9 ]/g, " ") + " ";
+      const has = (...w) => w.some(x => t.includes(x));
+
+      if (has(" hi ", " hello ", " hey ", "salam", "assalam")) return "Hello! Ask me about events, teams, the quiz, how to register, or how to contact us.";
+      if (has("thank")) return "You're welcome!";
+
+      // a person
+      for (const m of allMembers) {
+        const full = m.name.toLowerCase();
+        if (new RegExp("\\b" + full + "\\b").test(t)) {
+          return "<b>" + m.name + "</b> is in team " + m.team + (m.leader ? " and is the team leader" : "") + ". Role: " + m.role + ". Program: " + m.program + ".";
+        }
+      }
+      // a team
+      const tm = t.match(/\b(3g|4g|5g)\b/);
+      if (tm) {
+        const key = Object.keys(teams).find(k => k.toLowerCase() === tm[1]);
+        const list = teams[key];
+        const lead = list.find(m => m.leader);
+        return "<b>Team " + key + "</b> has " + list.length + " members. Leader: " + (lead ? lead.name : "to be added") + ". Members: " + list.map(m => m.name).join(", ") + ".";
+      }
+      // leader or members of the team currently selected
+      if (has("leader", "captain")) {
+        const lead = teams[currentTeam].find(m => m.leader);
+        return "The leader of team " + currentTeam + " is <b>" + (lead ? lead.name : "not added yet") + "</b>.";
+      }
+      if (has("members", "who is in", "people")) {
+        return "<b>Team " + currentTeam + "</b> members: " + teams[currentTeam].map(m => m.name).join(", ") + ".";
+      }
+      for (const qid of Object.keys(QUIZZES)) { // another quiz, for example "family", "sports", "history" or "mixed"
+        const q = QUIZZES[qid];
+        if (qid !== "eagle" && has(q.name.toLowerCase().split(" ")[0])) {
+          return "<b>" + q.name + "</b>: " + q.questions.length + " questions in " + (q.seconds / 60) + " minutes. Open the <a href=\"#quiz\">Quiz section</a> and click Quiz now on the " + q.name + " card.";
+        }
+      }
+      // the Eagle Mega Quiz
+      if (has("mega", "eagle") || (has("quiz") && !has("battle"))) {
+        const eg = QUIZZES.eagle;
+        return "<b>Islamic Quiz</b>: " + eg.questions.length + " questions in " + (eg.seconds / 60) + " minutes. Other quizzes include sports, history and general knowledge. Open the <a href=\"#quiz\">Quiz section</a>, click Quiz now, read the rules, enter your name and class, then start. You get 1 point for each correct answer, and the quiz ends when the timer reaches zero.";
+      }
+      // one event
+      for (const e of events) {
+        const first = e.title.toLowerCase().split(" ")[0];
+        if (t.includes(e.title.toLowerCase()) || t.includes(" " + first)) return eventInfo(e);
+      }
+      if (has("event", "program", "competition", "contest")) {
+        return "We have " + events.length + " programs: " + events.map(e => e.title).join(", ") + ". Ask about any one for details, or open the <a href=\"#events\">Events section</a>.";
+      }
+      if (has("register", "join", "sign up", "signup", "participate", "enter")) {
+        return "Open the <a href=\"#events\">Events section</a>, pick a program and click Register. It opens an email to the team with the program name filled in. For the quiz, click Quiz now.";
+      }
+      if (has("when", "date", "venue", "where", "time", "schedule")) {
+        return "Dates and venues are not announced yet. Each event card shows them as soon as they are added. You can also ask the team: " + mail + ".";
+      }
+      if (has("contact", "email", "mail", "reach", "help")) return "You can email the team at " + mail + ", or use the Email the team button at the top.";
+      if (has("team", "member", "who are", "about", "5g")) return "5g is a team of programmers. We have " + Object.keys(teams).length + " teams: " + Object.keys(teams).join(", ") + ". Ask about a team name, like 3G, or about a member.";
+      return null; // not about the site: look it up
+    }
+
+    const esc = x => x.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    // Any other question: look it up on Wikipedia (English, or Malayalam if the question is in Malayalam)
+    async function lookup(q) {
+      const wait = document.createElement("div");
+      wait.className = "msg bot"; wait.textContent = "Searching...";
+      log.appendChild(wait); log.scrollTop = log.scrollHeight;
+      const lang = /[\u0D00-\u0D7F]/.test(q) ? "ml" : "en";
+      const clean = q.replace(/^(what|who|where|when|why|how)\s+(is|are|was|were|do|does|did)\s+(a |an |the )?/i, "").replace(/\?/g, "").trim() || q;
+      const url = "https://" + lang + ".wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" + encodeURIComponent(clean) +
+        "&gsrlimit=1&prop=extracts%7Cinfo&exintro=1&explaintext=1&exsentences=3&inprop=url&format=json&origin=*";
+      try {
+        const data = await (await fetch(url)).json();
+        const page = data.query && Object.values(data.query.pages)[0];
+        if (!page || !page.extract) throw new Error("no result");
+        wait.innerHTML = esc(page.extract) + '<br><a href="' + esc(page.fullurl) + '" target="_blank" rel="noopener">Read more on Wikipedia</a>';
+      } catch (err) {
+        wait.innerHTML = 'I could not find a good answer. <a href="https://www.google.com/search?q=' + encodeURIComponent(q) +
+          '" target="_blank" rel="noopener">Search Google for this</a> or email the team at ' + mail + '.';
+      }
+      log.scrollTop = log.scrollHeight;
+    }
+
+    // Facts about the site, sent along so the AI can answer site questions correctly (it can still answer anything else)
+    function siteContext() {
+      const t = Object.entries(teams).map(([k, list]) => "Team " + k + ": " +
+        list.map(m => m.name + " (" + m.role + (m.leader ? ", team leader" : "") + ", program: " + m.program + ")").join("; ")).join("\n");
+      const e = events.map(x => x.title + " (" + x.cat + ", entry: " + x.entry + ", date: " + x.date + ", venue: " + x.venue + ")").join("; ");
+      return t + "\nEvents: " + e + "\nQuizzes: " + Object.keys(QUIZZES).map(k => QUIZZES[k].name + " (" + QUIZZES[k].questions.length + " questions, " + (QUIZZES[k].seconds / 60) + " minutes)").join(", ") + ".\nEmail: " + EMAIL;
+    }
+
+    // Real AI: sends the question to your Worker, which talks to the Gemini model
+    async function askAI(q) {
+      const wait = document.createElement("div");
+      wait.className = "msg bot"; wait.textContent = "Thinking...";
+      log.appendChild(wait); log.scrollTop = log.scrollHeight;
+      try {
+        const res = await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: q, code: chatCode, team: currentTeam, context: siteContext(), history: chatHistory.slice(-6) }) });
+        const data = await res.json();
+        if (data.error === "locked") { wait.remove(); relock("The access code is no longer valid. Please enter it again."); return; }
+        if (!data.reply) throw new Error("empty");
+        wait.innerHTML = esc(data.reply).replace(/\n/g, "<br>");
+        chatHistory.push({ role: "user", text: q }, { role: "model", text: data.reply });
+      } catch (err) { wait.remove(); const r = reply(q); if (r !== null) add(r, "bot"); else lookup(q); }
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function ask(text) {
+      text = text.trim(); if (!text || !unlocked) return;
+      add(text, "me");
+      if (AI_URL) { askAI(text); return; } // AI is on: it answers every question, on any topic
+      const r = reply(text);              // AI is off: built-in answers, then Wikipedia
+      if (r !== null) add(r, "bot"); else lookup(text);
+    }
+    const lockView = document.getElementById("chat-lock"), lockForm = document.getElementById("lock-form");
+    const lockCode = document.getElementById("lock-code"), lockMsg = document.getElementById("lock-msg"), lockBtn = document.getElementById("chat-lockbtn");
+
+    function greetOnce() {
+      if (greeted) return;
+      greeted = true;
+      add("Hi! I'm the " + currentTeam + " assistant. Ask me about our events, teams and quiz, or any general question.", "bot");
+    }
+    function applyLock() {
+      panel.classList.toggle("locked", !unlocked);
+      lockView.hidden = unlocked;
+      lockBtn.hidden = !(CHAT_LOCK && unlocked);
+      if (unlocked) { greetOnce(); input.focus(); } else lockCode.focus();
+    }
+    function relock(message) {
+      unlocked = false; chatCode = "";
+      try { sessionStorage.removeItem("eagleChatCode"); } catch (e) {}
+      lockMsg.textContent = message || "";
+      applyLock();
+    }
+    async function checkCode(code) {
+      if (AI_URL) {
+        const data = await (await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "unlock", code }) })).json();
+        return data.ok === true;
+      }
+      return LOCAL_CHAT_CODE !== "" && code === LOCAL_CHAT_CODE;
+    }
+    lockForm.onsubmit = async e => {
+      e.preventDefault();
+      const code = lockCode.value.trim();
+      if (!code) return;
+      if (!AI_URL && !LOCAL_CHAT_CODE) { lockMsg.textContent = "The chat code is not set up yet. Please ask the 5g team."; return; }
+      lockMsg.textContent = "Checking...";
+      let ok = false;
+      try { ok = await checkCode(code); } catch (err) { lockMsg.textContent = "Could not check the code. Check your internet and try again."; return; }
+      if (!ok) { lockMsg.textContent = "Wrong code. Please ask the 5g team for the access code."; lockCode.select(); return; }
+      chatCode = code; unlocked = true; lockCode.value = ""; lockMsg.textContent = "";
+      try { sessionStorage.setItem("eagleChatCode", code); } catch (err) {}
+      applyLock();
+    };
+    lockBtn.onclick = () => relock("");
+    // Padlock at the top of the chat: opens the private owner page (it still needs your secret)
+    document.getElementById("chat-ownerbtn").onclick = () => {
+      open(false);
+      location.hash = "#admin";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    };
+
+    function open(state) {
+      panel.hidden = !state; fab.setAttribute("aria-expanded", state);
+      if (state) applyLock();
+    }
+    ["Events", "Quiz", "Teams", "How to register", "Contact"].forEach(label => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+      b.onclick = () => ask(label === "Teams" ? "teams" : label);
+      chips.appendChild(b);
+    });
+    fab.onclick = () => open(panel.hidden);
+    document.getElementById("chat-close").onclick = () => open(false);
+    const expand = document.getElementById("chat-expand");
+    expand.onclick = () => {
+      const big = panel.classList.toggle("big");
+      expand.textContent = big ? "⤡" : "⤢";
+      expand.setAttribute("aria-label", big ? "Make the chat smaller" : "Make the chat bigger");
+      log.scrollTop = log.scrollHeight;
+    };
+    form.onsubmit = e => { e.preventDefault(); ask(input.value); input.value = ""; };
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) open(false); });
+  })();
+
+  // ---------- Owner-only page: open your site address with #owner at the end ----------
+  (function () {
+    const panel = document.getElementById("owner-panel"), form = document.getElementById("owner-form");
+    const keyBox = document.getElementById("owner-key"), msg = document.getElementById("owner-msg");
+    const out = document.getElementById("owner-out"), quizBox = document.getElementById("owner-quizzes");
+    const head = ["Time", "Name", "Phone", "Place", "Class", "Score", "Time used (s)", "Status", "Quiz"];
+    let rows = [], visitors = [];
+
+    function route() {
+      panel.hidden = !["#owner", "#admin"].includes(location.hash);
+      if (!panel.hidden) panel.scrollIntoView();
+    }
+    window.addEventListener("hashchange", route); route();
+
+    function render() {
+      // one section for each quiz, so you can see who took which quiz
+      quizBox.innerHTML = "";
+      const quizOf = r => r[8] || "Islamic Quiz";
+      const names = Object.values(QUIZZES).map(z => z.name);
+      rows.forEach(r => { if (!names.includes(quizOf(r))) names.push(quizOf(r)); });
+      names.forEach(name => {
+        const list = rows.filter(r => quizOf(r) === name);
+        const done = list.filter(r => r[7] === "Finished").length;
+        const sec = document.createElement("div"); sec.className = "quiz-sec";
+        const h = document.createElement("h3"); h.textContent = name + ": " + list.length + (list.length === 1 ? " person" : " people");
+        const sub = document.createElement("p"); sub.className = "note";
+        sub.textContent = list.length ? done + " finished, " + (list.length - done) + " started but did not finish." : "No one has taken this quiz yet.";
+        sec.append(h, sub);
+        if (list.length) {
+          const wrap = document.createElement("div"); wrap.className = "table-wrap";
+          const t = document.createElement("table"); t.className = "owner-t";
+          const hr = t.createTHead().insertRow();
+          head.slice(0, 8).forEach(x => { const th = document.createElement("th"); th.textContent = x; hr.appendChild(th); });
+          const tb = t.createTBody();
+          list.forEach(r => { const tr = tb.insertRow(); r.slice(0, 8).forEach(v => { tr.insertCell().textContent = v; }); });
+          wrap.appendChild(t); sec.appendChild(wrap);
+        }
+        quizBox.appendChild(sec);
+      });
+      document.getElementById("owner-count").textContent = rows.length + " quiz entries in total";
+      document.getElementById("owner-sub").textContent = "One person can take several quizzes, so a person may appear in more than one section.";
+
+      // Admin-only combined marks across every finished quiz for each participant.
+      const totals = new Map();
+      rows.forEach(r => {
+        if (r[7] !== "Finished") return;
+        const name = String(r[1] || "Unknown").trim();
+        const phone = String(r[2] || "").trim();
+        const place = String(r[3] || "").trim();
+        const key = phone || (name.toLowerCase() + "|" + place.toLowerCase());
+        if (!totals.has(key)) totals.set(key, { name, phone, place, score: 0, quizzes: 0, quizNames: [] });
+        const item = totals.get(key);
+        const mark = Number(r[5]);
+        if (Number.isFinite(mark)) item.score += mark;
+        item.quizzes += 1;
+        const quizName = String(r[8] || "Quiz");
+        if (!item.quizNames.includes(quizName)) item.quizNames.push(quizName);
+      });
+      let totalSection = document.getElementById("owner-total-scores");
+      if (!totalSection) {
+        totalSection = document.createElement("section");
+        totalSection.id = "owner-total-scores";
+        totalSection.innerHTML = '<h2 style="margin-top:2rem">Overall participant scores (admin only)</h2><p class="note">Combined marks from all finished quizzes. Each quiz has 20 questions.</p><div class="table-wrap"><table class="owner-t" id="owner-total-table"></table></div>';
+        quizBox.parentNode.insertBefore(totalSection, quizBox);
+      }
+      const totalTable = totalSection.querySelector("table");
+      totalTable.innerHTML = "";
+      const totalHead = totalTable.createTHead().insertRow();
+      ["Name", "Phone", "Place", "Quizzes finished", "Total marks", "Quizzes taken"].forEach(label => {
+        const th = document.createElement("th"); th.textContent = label; totalHead.appendChild(th);
+      });
+      const totalBody = totalTable.createTBody();
+      [...totals.values()].sort((a, b) => b.score - a.score).forEach(item => {
+        const tr = totalBody.insertRow();
+        [item.name, item.phone, item.place, item.quizzes, item.score + " / " + (item.quizzes * 20), item.quizNames.join(", ")].forEach(value => {
+          const td = tr.insertCell(); td.textContent = value;
+        });
+      });
+      if (!totals.size) {
+        const tr = totalBody.insertRow(); const td = tr.insertCell(); td.colSpan = 6; td.textContent = "No completed quiz scores yet.";
+      }
+
+      const vt = document.getElementById("owner-vtable");
+      vt.innerHTML = "";
+      const vh = vt.createTHead().insertRow();
+      ["Last login", "Name", "Phone", "Place", "Logins"].forEach(h => { const th = document.createElement("th"); th.textContent = h; vh.appendChild(th); });
+      const vb = vt.createTBody();
+      visitors.forEach(r => { const tr = vb.insertRow(); r.forEach(v => { tr.insertCell().textContent = v; }); });
+      document.getElementById("owner-vcount").textContent = visitors.length + " visitors logged in";
+      out.hidden = false;
+    }
+    function lock() { rows = []; visitors = []; document.getElementById("owner-vtable").innerHTML = ""; const totals = document.getElementById("owner-total-scores"); if (totals) totals.remove(); quizBox.innerHTML = ""; out.hidden = true; msg.textContent = ""; }
+
+    form.onsubmit = async e => {
+      e.preventDefault();
+      if (!LOG_URL) { msg.textContent = "First paste your Google Apps Script address into LOG_URL."; return; }
+      msg.textContent = "Loading...";
+      try {
+        const data = await (await fetch(LOG_URL + "?" + new URLSearchParams({ admin: keyBox.value }))).json();
+        if (data.error) { msg.textContent = "Wrong password."; return; }
+        if (!Array.isArray(data.rows)) { msg.textContent = "Your Google script is still the old version. In Apps Script click Deploy, Manage deployments, the pencil icon, choose New version, then Deploy."; return; }
+        rows = data.rows; visitors = data.visitors || []; msg.textContent = ""; render();
+      } catch (err) { msg.textContent = "Could not reach your Google script. Check your internet, and in Apps Script open Deploy, Manage deployments and set Who has access to Anyone. Also check the LOG_URL address."; }
+      keyBox.value = "";
+    };
+    document.getElementById("owner-lock").onclick = lock;
+    // Clears what this phone or computer remembers (saved login, quiz counts, used phone numbers). It does not touch your Google Sheet.
+    document.getElementById("owner-reset").onclick = () => {
+      if (!confirm("Clear the saved login, the quiz counts and the used phone numbers on THIS device only? You will see the login screen again.")) return;
+      try {
+        Object.keys(localStorage).filter(k => k.indexOf("eagle") === 0).forEach(k => localStorage.removeItem(k));
+        sessionStorage.clear();
+      } catch (e) {}
+      location.hash = "";
+      location.reload();
+    };
+    document.getElementById("owner-csv").onclick = () => {
+      const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+      const csv = [head].concat(rows).map(r => r.map(q).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "quiz-entries.csv"; a.click(); URL.revokeObjectURL(a.href);
+    };
+  })();
+
+</script>
+</body>
+</html>
